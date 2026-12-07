@@ -5,7 +5,7 @@
 .DESCRIPTION
     PowerShell/WPF tool for ticking off the Doctor Who stories you own.
 
-    Every television story comes built in (assets\stories.json): the classic serials from 1963 to 1989,
+    Every television story comes built in (assets\stories.json, with the DVD and Blu-ray box sets in assets\sets.json): the classic serials from 1963 to 1989,
     the 1996 TV film, the modern episodes and specials, and the spin-offs (K9 and Company, Torchwood,
     The Sarah Jane Adventures and Class), in broadcast order, with each Doctor, the season or series,
     when it was first shown, how many parts and who wrote it. The classic stories with episodes missing
@@ -550,14 +550,19 @@ A STORY'S DETAILS
 Pick a story to see when it was first shown, how many parts it has and who wrote it. Below that is your checklist for it:
 I own it: the same as the round tick in the list.
 On: VHS, DVD, Blu-ray, Digital or Audio (tick as many as you like; ticking one ticks I own it too).
-Notes: anything you like, such as which box set it's in. It's saved as you type.
+In box sets: the DVD and Blu-ray sets the story is in, if any.
+Notes: anything you like. It's saved as you type.
 Everything is saved straight away; there's no Save button.
+
+BOX SETS
+Box sets, near the bottom of the list on the left, lists the DVD and Blu-ray sets: every season of The Collection on Blu-ray, the classic DVD box sets (such as The Key to Time and The E-Space Trilogy), the complete-series sets of the modern series and the spin-offs, and compilations such as Regeneration.
+Tick a set (or press Space) when you own it, and every story in it is ticked as owned too. Its details list the stories in it, which of them you own, and what the set is on (for a set that came out on DVD and Blu-ray, tick the one you have; the stories get that tick too). Taking a set's tick off leaves its stories ticked, in case you have them some other way; take those ticks off one by one if you need to.
 
 MISSING EPISODES
 In the 1960s and 70s the BBC wiped many old tapes, and 95 episodes from 26 classic stories are still missing. Those stories have a badge saying how many episodes are missing, and the details say which ones and whether the missing episodes have been made as animation. The Missing tab lists them all. You can turn the badges off in Settings.
 
 MY STORIES
-Add story puts in anything that isn't on the list: a documentary, a box set, a book, or a new episode that's come out since this version of the app. Give it a title and, if you like, what kind it is, which Doctor, the range or series, a number and a year. My stories are listed after the TV stories, grouped by kind, and you tick them off the same way. Change... and Remove are in their details.
+Add story puts in anything that isn't on the list: a documentary, an audio drama, a book, or a new episode that's come out since this version of the app. Give it a title and, if you like, what kind it is, which Doctor, the range or series, a number and a year. My stories are listed after the TV stories, grouped by kind, and you tick them off the same way. Change... and Remove are in their details.
 
 EXPORT AND BACKUPS
 Export... saves the whole list, with your ticks and notes, as a spreadsheet (CSV, opens in Excel), or just the stories you own. Backup... saves your checklist as one zip file, and Restore a backup puts one back (what you had is saved first in the Backups folder, just in case).
@@ -567,7 +572,7 @@ Settings has the missing-episode badges on or off and the look (Light, Dark or t
 
 WHERE YOUR CHECKLIST IS KEPT
 Everything you tick is kept on this PC in %APPDATA%\Doctor Who Story Checklist: checklist.json, settings.json and the Backups folder. About shows the full path. Nothing is sent anywhere.
-The story list comes with the app and is made from Wikipedia's Doctor Who, Torchwood, The Sarah Jane Adventures, Class and K-9 and Company articles. Doctor Who is a BBC programme; this app isn't made by or linked with the BBC.
+The story list and the box sets come with the app and are made from Wikipedia's Doctor Who, Torchwood, The Sarah Jane Adventures, Class and K-9 and Company articles and its list of Doctor Who home video releases. Doctor Who is a BBC programme; this app isn't made by or linked with the BBC.
 '@
 
 function Show-Help {
@@ -648,7 +653,7 @@ function Read-Stories {
                 Id = [string]$s.Id; No = [string]$s.No; Title = [string]$s.Title; DoctorNo = [int]$s.DoctorNo; Show = $show; Season = [string]$s.Season; Era = [string]$s.Era
                 Special = [bool]$s.Special; Aired = [string]$s.Aired; Year = $year; Parts = $(if ($s.Parts) { [int]$s.Parts } else { 0 }); Writer = [string]$s.Writer
                 Note = [string]$s.Note; Missing = $(if ($s.Missing) { [int]$s.Missing } else { 0 }); MissingWhich = [string]$s.MissingWhich; Animated = $(if ($s.Animated) { [int]$s.Animated } else { 0 })
-                Mine = $false; Kind = 'TV episode'; Range = ''; Order = ''; Group = '' }
+                Mine = $false; Kind = 'TV episode'; Range = ''; Order = ''; Group = ''; IsSet = $false }
         $st.Order = Get-SortKey $st
         $script:Stories.Add($st)
     }
@@ -663,6 +668,41 @@ function Read-Stories {
     $script:BuiltInCount = $script:Stories.Count
 }
 
+$script:Sets = New-Object 'System.Collections.Generic.List[object]'
+$script:SetKinds = @('The Collection (Blu-ray)', 'Classic box set', 'Complete series', 'Compilation')
+$script:SetGroups = @{ 'The Collection (Blu-ray)' = 'The Collection on Blu-ray: whole classic seasons'; 'Classic box set' = 'Classic DVD box sets'; 'Complete series' = 'Complete series and specials'; 'Compilation' = 'Compilations' }
+
+function Read-Sets {
+    <# The DVD and Blu-ray sets (assets\sets.json, comes with the app). Each set looks like a story to the list, with IsSet and the Ids of its stories. #>
+    $script:Sets.Clear()
+    $path = Join-Path $script:AssetsDir 'sets.json'
+    if (-not (Test-Path -LiteralPath $path)) { Write-AppLog "No box set list: $path"; return }
+    $j = Get-Content -LiteralPath $path -Raw -Encoding UTF8 | ConvertFrom-Json
+    $known = @{}; foreach ($s in $script:Stories) { $known[$s.Id] = $s }
+    $script:StoryById = $known
+    $n = 0
+    foreach ($b in $j.Sets) {
+        $n++
+        $ids = @(@($b.Stories) | Where-Object { $known.ContainsKey("$_") } | ForEach-Object { "$_" })
+        if (-not $ids.Count) { continue }
+        $kind = if ($script:SetKinds -contains "$($b.Kind)") { "$($b.Kind)" } else { 'Compilation' }
+        $fmts = @(@($b.Formats) | Where-Object { $script:Formats -contains "$_" } | ForEach-Object { "$_" })
+        if (-not $fmts.Count) { $fmts = @('DVD') }
+        $script:Sets.Add([pscustomobject]@{
+                Id = "B:$($b.Id)"; No = ''; Title = [string]$b.Name; DoctorNo = 0; Show = ''; Season = ''; Era = 'Set'
+                Special = $false; Aired = ''; Year = $(if ($b.Year) { [int]$b.Year } else { 0 }); Parts = 0; Writer = ''; Note = [string]$b.Note
+                Missing = 0; MissingWhich = ''; Animated = 0; Mine = $false; Kind = $kind; Range = ''
+                Order = ('B{0}{1:D4}' -f [array]::IndexOf($script:SetKinds, $kind), $n); Group = $script:SetGroups[$kind]
+                IsSet = $true; Formats = $fmts; StoryIds = $ids })
+    }
+    # Each story knows the sets it's in
+    $script:InSets = @{}
+    foreach ($b in $script:Sets) { foreach ($id in $b.StoryIds) { if (-not $script:InSets[$id]) { $script:InSets[$id] = @() }; $script:InSets[$id] += $b } }
+}
+
+function Get-SetStories($Set) { return @($Set.StoryIds | ForEach-Object { $script:StoryById[$_] } | Where-Object { $_ }) }
+function Get-SetOwnCount($Set) { return @($Set.StoryIds | Where-Object { $m = Find-Mark $_; $m -and $m.Own }).Count }
+
 function ConvertTo-Mark($o) {
     $on = @(@($o.On) | Where-Object { $script:Formats -contains "$_" } | ForEach-Object { "$_" })
     return [pscustomobject]@{ Own = ([bool]$o.Own -or $on.Count -gt 0); On = $on; Notes = "$($o.Notes)" }
@@ -675,7 +715,7 @@ function ConvertTo-MyStory($o) {
     return [pscustomobject]@{
         Id = $(if ("$($o.Id)" -match '^M\w+$') { "$($o.Id)" } else { New-Id }); No = "$($o.No)"; Title = "$($o.Title)"; DoctorNo = $doc; Show = ''; Season = ''; Era = 'Mine'
         Special = $false; Aired = ''; Year = $year; Parts = 0; Writer = "$($o.Writer)"; Note = ''; Missing = 0; MissingWhich = ''; Animated = 0
-        Mine = $true; Kind = $kind; Range = "$($o.Range)"; Order = ''; Group = '' }
+        Mine = $true; Kind = $kind; Range = "$($o.Range)"; Order = ''; Group = ''; IsSet = $false }
 }
 
 function Set-MyOrder {
@@ -953,7 +993,7 @@ function Restore-Backup {
         if (-not $entry) { [void](Show-AppMessage "That zip isn't a $script:AppName backup (it has no checklist.json)." 'Restore'); return }
         $sr = New-Object IO.StreamReader $entry.Open(); $json = $sr.ReadToEnd(); $sr.Close()
         try { $j = $json | ConvertFrom-Json } catch { [void](Show-AppMessage "That backup's checklist couldn't be read." 'Restore'); return }
-        $owned = @($j.Marks.PSObject.Properties | Where-Object { $_.Value.Own }).Count
+        $owned = @($j.Marks.PSObject.Properties | Where-Object { $_.Value.Own -and $_.Name -notlike 'B:*' }).Count
         if (-not $Yes -and -not (Show-AppMessage "Put back the checklist in this backup ($owned stories owned, $(@($j.MyStories).Count) of your own stories)? What you have now is replaced, but it's saved first in the Backups folder, just in case." 'Restore' 'Restore' 'Cancel')) { return }
         if (-not (Test-Path -LiteralPath $script:BackupsDir)) { New-Item -ItemType Directory -Path $script:BackupsDir -Force | Out-Null }
         $before = Join-Path $script:BackupsDir "Before restore $((Get-Date).ToString('yyyy-MM-dd HHmmss')).zip"
@@ -1168,7 +1208,14 @@ function New-Row($Story) {
     <# What one line of the list shows. #>
     $m = Find-Mark $Story.Id
     $info = New-Object System.Collections.ArrayList
-    if ($Story.Mine) {
+    if ($Story.IsSet) {
+        [void]$info.Add(($Story.Formats -join ' or '))
+        if ($Story.Year) { [void]$info.Add("$($Story.Year)") }
+        $n = $Story.StoryIds.Count
+        [void]$info.Add($(if ($n -eq 1) { '1 story' } else { "$n stories" }))
+        $own = Get-SetOwnCount $Story
+        [void]$info.Add($(if ($own -eq $n) { 'you own them all' } elseif ($own) { "you own $own" } else { 'you own none yet' }))
+    } elseif ($Story.Mine) {
         if ($Story.Range) { [void]$info.Add($Story.Range) }
         if ($Story.DoctorNo) { [void]$info.Add((Get-DoctorName $Story.DoctorNo)) }
         if ($Story.Year) { [void]$info.Add("$($Story.Year)") }
@@ -1205,6 +1252,8 @@ function Test-InTab($Story, [string]$Tab) {
 function Test-InPanel($Story, [string]$Key) {
     <# The list on the left: every story, one Doctor (D4), one spin-off (S:Torchwood) or my stories. #>
     if ($Key -eq 'All') { return $true }
+    if ($Key -eq 'Sets') { return $Story.IsSet }
+    if ($Story.IsSet) { return $false }
     if ($Key -eq 'Mine') { return $Story.Mine }
     if ($Key -match '^D(\d+)$') { return ($Story.DoctorNo -eq [int]$Matches[1]) }
     if ($Key -match '^S:(.+)$') { return (-not $Story.Mine -and $Story.Show -eq $Matches[1]) }
@@ -1213,6 +1262,7 @@ function Test-InPanel($Story, [string]$Key) {
 
 function Get-FindText($Story) {
     $m = Find-Mark $Story.Id
+    if ($Story.IsSet) { return (@($Story.Title, $Story.Kind, ($Story.Formats -join ' '), "$($Story.Year)", $(if ($m) { $m.Notes } else { '' })) + @(Get-SetStories $Story | ForEach-Object { $_.Title }) -join ' ') }
     return (@($Story.No, $Story.Title, $Story.Writer, (Get-DoctorName $Story.DoctorNo), $(if ($Story.DoctorNo) { $script:Doctors[$Story.DoctorNo - 1].Actor } else { '' }),
             $Story.Show, $Story.Season, $Story.Kind, $Story.Range, "$($Story.Year)", $(if ($m) { $m.Notes } else { '' })) -join ' ')
 }
@@ -1220,7 +1270,8 @@ function Get-FindText($Story) {
 function Get-ShownStories {
     <# The stories for the tab, the left-hand list and the find words, in the chosen order. #>
     $words = @($script:UI.TxtFind.Text -split '\s+' | Where-Object { $_ })
-    $list = foreach ($s in (Get-AllStories)) {
+    $source = if ($script:Panel -eq 'Sets') { @($script:Sets.ToArray()) } else { Get-AllStories }
+    $list = foreach ($s in $source) {
         if (-not (Test-InPanel $s $script:Panel)) { continue }
         if (-not (Test-InTab $s $script:Tab)) { continue }
         if ($words.Count -and -not (Test-Words (Get-FindText $s) $words)) { continue }
@@ -1247,6 +1298,7 @@ function Update-Doctors {
         $span = if (-not $years.Count) { 'Spin-off' } elseif ($years[0] -eq $years[-1]) { "Spin-off, $($years[0])" } else { "Spin-off, $($years[0])–$($years[-1])" }
         [void]$items.Add((New-PanelItem "S:$sh" $sh $span $set))
     }
+    if ($script:Sets.Count) { [void]$items.Add((New-PanelItem 'Sets' 'Box sets' 'DVD and Blu-ray sets you own' @($script:Sets.ToArray()))) }
     if ($script:Mine.Count) { [void]$items.Add((New-PanelItem 'Mine' 'My stories' 'The ones you added' @($script:Mine.ToArray()))) }
     elseif ($script:Panel -eq 'Mine') { $script:Panel = 'All' }
     $script:DoctorsLoading = $true
@@ -1262,11 +1314,13 @@ function Update-Doctors {
 }
 
 function Update-Tabs {
-    $base = @(Get-AllStories | Where-Object { Test-InPanel $_ $script:Panel })
+    $base = if ($script:Panel -eq 'Sets') { @($script:Sets.ToArray()) } else { @(Get-AllStories | Where-Object { Test-InPanel $_ $script:Panel }) }
+    if ($script:Panel -eq 'Sets' -and $script:Tab -in 'Missing', 'Mine') { $script:Tab = 'All' }
     $tabs = @(@{ Key = 'All'; Name = 'Everything' }, @{ Key = 'Own'; Name = 'Own' }, @{ Key = 'ToGet'; Name = 'Still to get' },
               @{ Key = 'Missing'; Name = 'Missing episodes' }, @{ Key = 'Mine'; Name = 'My stories' })
     $items = foreach ($t in $tabs) {
         $n = @($base | Where-Object { Test-InTab $_ $t.Key }).Count
+        if ($script:Panel -eq 'Sets' -and $t.Key -in 'Missing', 'Mine') { continue }
         if ($t.Key -eq 'Mine' -and -not $n -and $script:Tab -ne 'Mine') { continue }
         if ($t.Key -eq 'Missing' -and -not $n -and $script:Tab -ne 'Missing') { continue }
         [pscustomobject]@{ Key = $t.Key; Name = $t.Name; Count = "$n" }
@@ -1300,8 +1354,8 @@ function Show-Stories {
     $ui.EmptyButtons.Visibility = if ($script:Tab -eq 'Mine' -or $script:Panel -eq 'Mine') { 'Visible' } else { 'Collapsed' }
     $ui.TxtEmpty.Text = if ($ui.TxtFind.Text.Trim()) { 'No stories here have all of those words. Clear the find box to see them all.' } else {
         switch ($script:Tab) {
-            'Own' { "Nothing ticked here yet. Click the round tick at the start of a row when you own a story." }
-            'ToGet' { "You own every one of these. Well done!" }
+            'Own' { if ($script:Panel -eq 'Sets') { 'No box sets ticked yet. Click the round tick at the start of a row when you own a set.' } else { 'Nothing ticked here yet. Click the round tick at the start of a row when you own a story.' } }
+            'ToGet' { 'You own every one of these. Well done!' }
             'Mine' { 'No stories of your own yet. Add story puts in anything that isn''t on the list.' }
             default { 'No stories here.' }
         }
@@ -1342,7 +1396,15 @@ function Show-Detail {
     try {
         $ui.DtTitle.Text = $s.Title
         $facts = @()
-        if ($s.Mine) {
+        if ($s.IsSet) {
+            $ui.DtHead.Text = "Box set  ·  $($s.Kind)"
+            $ui.DtDoctor.Text = (@(($s.Formats -join ' and '), $(if ($s.Year) { "first out in $($s.Year)" } else { '' })) | Where-Object { $_ }) -join ', '
+            $inSet = Get-SetStories $s
+            $own = @($inSet | Where-Object { Test-Own $_ }).Count
+            $facts += $(if ($inSet.Count -eq 1) { 'The story in it' } else { "The $($inSet.Count) stories in it (you own $own)" }) + ':'
+            foreach ($st in $inSet) { $facts += $(if (Test-Own $st) { [string][char]0x2713 + '  ' } else { [string][char]0x00B7 + '   ' }) + $st.Title + $(if ($st.DoctorNo) { "  ($(Get-DoctorName $st.DoctorNo))" } else { "  ($($st.Show))" }) }
+            $ui.MineButtons.Visibility = 'Collapsed'
+        } elseif ($s.Mine) {
             $ui.DtHead.Text = (@('My story', $s.Kind, $(if ($s.No) { "No. $($s.No)" } else { '' })) | Where-Object { $_ }) -join '  ·  '
             $ui.DtDoctor.Text = if ($s.DoctorNo) { "$(Get-DoctorName $s.DoctorNo) ($($script:Doctors[$s.DoctorNo - 1].Actor))" } else { '' }
             if ($s.Range) { $facts += "Range or series: $($s.Range)" }
@@ -1360,6 +1422,8 @@ function Show-Detail {
             $ui.MineButtons.Visibility = 'Collapsed'
         }
         if ($s.Writer) { $facts += "Written by $($s.Writer)" }
+        $sets = @($script:InSets[$s.Id])
+        if (-not $s.IsSet -and $sets.Count -and $sets[0]) { $facts += 'In box sets: ' + (@($sets | ForEach-Object { $_.Title + $(if (Test-Own $_) { ' (you own it)' } else { '' }) }) -join '; ') }
         $ui.DtFacts.Text = $facts -join "`n"
         $miss = ''
         if ($s.Missing) {
@@ -1373,7 +1437,11 @@ function Show-Detail {
         $ui.DtMissBox.BorderBrush = Get-Brush $(if ($s.Missing) { 'Warn' } else { 'Line' })
 
         $ui.DtOwnIt.IsChecked = [bool]($m -and $m.Own)
-        foreach ($cb in $ui.DtOwn.Children) { $cb.IsChecked = [bool]($m -and ($m.On -contains [string]$cb.Content)) }
+        $ui.DtOwnIt.Content = if ($s.IsSet) { 'I own this set' } else { 'I own it' }
+        foreach ($cb in $ui.DtOwn.Children) {
+            $cb.IsChecked = [bool]($m -and ($m.On -contains [string]$cb.Content))
+            $cb.Visibility = if (-not $s.IsSet -or $s.Formats -contains [string]$cb.Content) { 'Visible' } else { 'Collapsed' }
+        }
         $ui.DtNotes.Text = if ($m) { $m.Notes } else { '' }
         $script:NotesFor = $s.Id
     } finally { $script:DetailLoading = $false }
@@ -1384,12 +1452,32 @@ function Set-Own($Story, [bool]$Own) {
     $m = Get-Mark $Story.Id
     $m.Own = $Own
     if (-not $Own) { $m.On = @() }
+    if ($Story.IsSet) {
+        if ($Own -and -not $m.On.Count -and $Story.Formats.Count -eq 1) { $m.On = @($Story.Formats) }
+        if ($Own) { Set-SetStories $Story }
+        Save-Checklist
+        Update-Row $Story
+        if ((Get-SelectedStory) -and (Get-SelectedStory).Id -eq $Story.Id) { Show-Detail }
+        if ($Own) { Set-Status "You own $($Story.Title), so its $($Story.StoryIds.Count) stories are ticked too." 'Good' }
+        else { Set-Status "$($Story.Title): tick taken off. Its stories stay ticked." }
+        return
+    }
     Save-Checklist
     Update-Row $Story
     if ((Get-SelectedStory) -and (Get-SelectedStory).Id -eq $Story.Id) { Show-Detail }
     $left = @($script:Stories.ToArray() | Where-Object { $_.Show -eq 'Doctor Who' -and -not (Test-Own $_) }).Count
     if ($Own) { Set-Status ("You own $($Story.Title)." + $(if ($Story.Show -eq 'Doctor Who' -and $left -eq 0) { " That's every Doctor Who story!" } else { '' })) 'Good' }
     else { Set-Status "$($Story.Title): tick taken off." }
+}
+
+function Set-SetStories($Set) {
+    <# A set you own: tick each story in it as owned, on what the set is on. #>
+    $sm = Find-Mark $Set.Id
+    foreach ($id in $Set.StoryIds) {
+        $m = Get-Mark $id
+        $m.Own = $true
+        if ($sm) { $m.On = @($script:Formats | Where-Object { $m.On -contains $_ -or $sm.On -contains $_ }) }
+    }
 }
 
 function Set-Format([string]$Format, [bool]$On) {
@@ -1400,8 +1488,10 @@ function Set-Format([string]$Format, [bool]$On) {
     $m = Get-Mark $s.Id
     $m.On = @($script:Formats | Where-Object { ($_ -ne $Format -and $m.On -contains $_) -or ($_ -eq $Format -and $On) })
     if ($On) { $m.Own = $true }
+    if ($s.IsSet -and $m.Own) { Set-SetStories $s }
     Save-Checklist
     Update-Row $s
+    if ($s.IsSet) { Show-Detail }
     $script:DetailLoading = $true; $script:UI.DtOwnIt.IsChecked = $m.Own; $script:DetailLoading = $false
     if ($On) { Set-Status "You own $($s.Title) on $Format." 'Good' } else { Set-Status "$($s.Title): $Format taken off." }
 }
@@ -1485,6 +1575,7 @@ $script:Tab = 'All'
 $script:Panel = 'All'
 try {
     Read-Stories
+    Read-Sets
     Read-Checklist
     $window = New-XamlWindow $mainXaml
     $script:Window = $window
@@ -1532,7 +1623,7 @@ try {
     $ui.BtnAbout.Add_Click({ Show-About -Owner $window })
     $ui.BtnAdd.Add_Click({ Invoke-Safely { Add-MyStory } })
     $ui.BtnEmptyAdd.Add_Click({ Invoke-Safely { Add-MyStory } })
-    $ui.BtnExport.Add_Click({ Show-MenuOn $ui.BtnExport @('The whole list with my ticks (spreadsheet)...', { Export-ChecklistCsv }, 'Only what I have seen, own, want or rated (spreadsheet)...', { Export-ChecklistCsv -Which Mine }) })
+    $ui.BtnExport.Add_Click({ Show-MenuOn $ui.BtnExport @('The whole list with my ticks (spreadsheet)...', { Export-ChecklistCsv }, 'Only the stories I own (spreadsheet)...', { Export-ChecklistCsv -Which Own }) })
     $ui.BtnBackup.Add_Click({ Show-MenuOn $ui.BtnBackup @('Save a backup (zip)...', { Save-Backup }, 'Restore a backup...', { Restore-Backup }) })
     $ui.LstTabs.Add_SelectionChanged({ if ($script:TabsLoading -or -not $ui.LstTabs.SelectedItem) { return }; $script:Tab = $ui.LstTabs.SelectedItem.Key; Invoke-Safely { Save-Notes; Show-Stories } })
     $ui.LstDoctors.Add_SelectionChanged({ if ($script:DoctorsLoading -or -not $ui.LstDoctors.SelectedItem) { return }; $script:Panel = $ui.LstDoctors.SelectedItem.Key; Invoke-Safely { Save-Notes; Show-Stories } })

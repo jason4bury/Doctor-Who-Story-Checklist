@@ -1,0 +1,1446 @@
+{
+ "Source": "Box set contents from Wikipedia, \"List of Doctor Who home video releases\" and the series pages (CC BY-SA 4.0).",
+ "Sets": [
+  {
+   "Id": "COL2",
+   "Name": "The Collection: Season 2",
+   "Kind": "The Collection (Blu-ray)",
+   "Formats": [
+    "Blu-ray"
+   ],
+   "Year": 2022,
+   "Stories": [
+    "S9",
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "S15",
+    "S16",
+    "S17"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "COL7",
+   "Name": "The Collection: Season 7",
+   "Kind": "The Collection (Blu-ray)",
+   "Formats": [
+    "Blu-ray"
+   ],
+   "Year": 2025,
+   "Stories": [
+    "S51",
+    "S52",
+    "S53",
+    "S54"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "COL8",
+   "Name": "The Collection: Season 8",
+   "Kind": "The Collection (Blu-ray)",
+   "Formats": [
+    "Blu-ray"
+   ],
+   "Year": 2021,
+   "Stories": [
+    "S55",
+    "S56",
+    "S57",
+    "S58",
+    "S59"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "COL9",
+   "Name": "The Collection: Season 9",
+   "Kind": "The Collection (Blu-ray)",
+   "Formats": [
+    "Blu-ray"
+   ],
+   "Year": 2023,
+   "Stories": [
+    "S60",
+    "S61",
+    "S62",
+    "S63",
+    "S64"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "COL10",
+   "Name": "The Collection: Season 10",
+   "Kind": "The Collection (Blu-ray)",
+   "Formats": [
+    "Blu-ray"
+   ],
+   "Year": 2019,
+   "Stories": [
+    "S65",
+    "S66",
+    "S67",
+    "S68",
+    "S69"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "COL12",
+   "Name": "The Collection: Season 12",
+   "Kind": "The Collection (Blu-ray)",
+   "Formats": [
+    "Blu-ray"
+   ],
+   "Year": 2018,
+   "Stories": [
+    "S75",
+    "S76",
+    "S77",
+    "S78",
+    "S79"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "COL13",
+   "Name": "The Collection: Season 13",
+   "Kind": "The Collection (Blu-ray)",
+   "Formats": [
+    "Blu-ray"
+   ],
+   "Year": 2025,
+   "Stories": [
+    "S80",
+    "S81",
+    "S82",
+    "S83",
+    "S84",
+    "S85"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "COL14",
+   "Name": "The Collection: Season 14",
+   "Kind": "The Collection (Blu-ray)",
+   "Formats": [
+    "Blu-ray"
+   ],
+   "Year": 2020,
+   "Stories": [
+    "S86",
+    "S87",
+    "S88",
+    "S89",
+    "S90",
+    "S91"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "COL15",
+   "Name": "The Collection: Season 15",
+   "Kind": "The Collection (Blu-ray)",
+   "Formats": [
+    "Blu-ray"
+   ],
+   "Year": 2024,
+   "Stories": [
+    "S92",
+    "S93",
+    "S94",
+    "S95",
+    "S96",
+    "S97"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "COL17",
+   "Name": "The Collection: Season 17",
+   "Kind": "The Collection (Blu-ray)",
+   "Formats": [
+    "Blu-ray"
+   ],
+   "Year": 2021,
+   "Stories": [
+    "S104",
+    "S105",
+    "S106",
+    "S107",
+    "S108",
+    "S108x"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "COL18",
+   "Name": "The Collection: Season 18",
+   "Kind": "The Collection (Blu-ray)",
+   "Formats": [
+    "Blu-ray"
+   ],
+   "Year": 2019,
+   "Stories": [
+    "S109",
+    "S110",
+    "S111",
+    "S112",
+    "S113",
+    "S114",
+    "S115"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "COL19",
+   "Name": "The Collection: Season 19",
+   "Kind": "The Collection (Blu-ray)",
+   "Formats": [
+    "Blu-ray"
+   ],
+   "Year": 2018,
+   "Stories": [
+    "S116",
+    "S117",
+    "S118",
+    "S119",
+    "S120",
+    "S121",
+    "S122"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "COL20",
+   "Name": "The Collection: Season 20",
+   "Kind": "The Collection (Blu-ray)",
+   "Formats": [
+    "Blu-ray"
+   ],
+   "Year": 2023,
+   "Stories": [
+    "S123",
+    "S124",
+    "S125",
+    "S126",
+    "S127",
+    "S128",
+    "S129"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "COL21",
+   "Name": "The Collection: Season 21",
+   "Kind": "The Collection (Blu-ray)",
+   "Formats": [
+    "Blu-ray"
+   ],
+   "Year": 2026,
+   "Stories": [
+    "S130",
+    "S131",
+    "S132",
+    "S133",
+    "S134",
+    "S135",
+    "S136"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "COL22",
+   "Name": "The Collection: Season 22",
+   "Kind": "The Collection (Blu-ray)",
+   "Formats": [
+    "Blu-ray"
+   ],
+   "Year": 2022,
+   "Stories": [
+    "S137",
+    "S138",
+    "S139",
+    "S140",
+    "S141",
+    "S142"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "COL23",
+   "Name": "The Collection: Season 23",
+   "Kind": "The Collection (Blu-ray)",
+   "Formats": [
+    "Blu-ray"
+   ],
+   "Year": 2019,
+   "Stories": [
+    "S143a",
+    "S143b",
+    "S143c",
+    "S143d"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "COL24",
+   "Name": "The Collection: Season 24",
+   "Kind": "The Collection (Blu-ray)",
+   "Formats": [
+    "Blu-ray"
+   ],
+   "Year": 2021,
+   "Stories": [
+    "S144",
+    "S145",
+    "S146",
+    "S147"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "COL25",
+   "Name": "The Collection: Season 25",
+   "Kind": "The Collection (Blu-ray)",
+   "Formats": [
+    "Blu-ray"
+   ],
+   "Year": 2024,
+   "Stories": [
+    "S148",
+    "S149",
+    "S150",
+    "S151"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "COL26",
+   "Name": "The Collection: Season 26",
+   "Kind": "The Collection (Blu-ray)",
+   "Formats": [
+    "Blu-ray"
+   ],
+   "Year": 2020,
+   "Stories": [
+    "S152",
+    "S153",
+    "S154",
+    "S155"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "DVD1",
+   "Name": "The Beginning",
+   "Kind": "Classic box set",
+   "Formats": [
+    "DVD"
+   ],
+   "Year": 2006,
+   "Stories": [
+    "S1",
+    "S2",
+    "S3"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "DVD2",
+   "Name": "Lost in Time",
+   "Kind": "Classic box set",
+   "Formats": [
+    "DVD"
+   ],
+   "Year": 2004,
+   "Stories": [
+    "S14",
+    "S21",
+    "S24",
+    "S28",
+    "S32",
+    "S33",
+    "S35",
+    "S36",
+    "S38",
+    "S40",
+    "S41",
+    "S43",
+    "S49"
+   ],
+   "Note": "Surviving episodes and clips of stories that are partly missing."
+  },
+  {
+   "Id": "DVD3",
+   "Name": "The Space Museum / The Chase",
+   "Kind": "Classic box set",
+   "Formats": [
+    "DVD"
+   ],
+   "Year": 2010,
+   "Stories": [
+    "S15",
+    "S16"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "DVD4",
+   "Name": "Earth Story",
+   "Kind": "Classic box set",
+   "Formats": [
+    "DVD"
+   ],
+   "Year": 2011,
+   "Stories": [
+    "S25",
+    "S131"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "DVD5",
+   "Name": "Mannequin Mania",
+   "Kind": "Classic box set",
+   "Formats": [
+    "DVD"
+   ],
+   "Year": 2011,
+   "Stories": [
+    "S51",
+    "S55"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "DVD6",
+   "Name": "Beneath the Surface",
+   "Kind": "Classic box set",
+   "Formats": [
+    "DVD"
+   ],
+   "Year": 2008,
+   "Stories": [
+    "S52",
+    "S62",
+    "S130"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "DVD7",
+   "Name": "Peladon Tales",
+   "Kind": "Classic box set",
+   "Formats": [
+    "DVD"
+   ],
+   "Year": 2010,
+   "Stories": [
+    "S61",
+    "S73"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "DVD8",
+   "Name": "Myths and Legends",
+   "Kind": "Classic box set",
+   "Formats": [
+    "DVD"
+   ],
+   "Year": 2010,
+   "Stories": [
+    "S64",
+    "S96",
+    "S108"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "DVD9",
+   "Name": "Dalek War",
+   "Kind": "Classic box set",
+   "Formats": [
+    "DVD"
+   ],
+   "Year": 2009,
+   "Stories": [
+    "S67",
+    "S68"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "DVD10",
+   "Name": "Bred for War",
+   "Kind": "Classic box set",
+   "Formats": [
+    "DVD"
+   ],
+   "Year": 2008,
+   "Stories": [
+    "S70",
+    "S77",
+    "S97",
+    "S140"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "DVD11",
+   "Name": "U.N.I.T. Files",
+   "Kind": "Classic box set",
+   "Formats": [
+    "DVD"
+   ],
+   "Year": 2012,
+   "Stories": [
+    "S71",
+    "S83"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "DVD12",
+   "Name": "Revisitations 1",
+   "Kind": "Classic box set",
+   "Formats": [
+    "DVD"
+   ],
+   "Year": 2010,
+   "Stories": [
+    "S91",
+    "S135",
+    "S156"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "DVD13",
+   "Name": "Revisitations 2",
+   "Kind": "Classic box set",
+   "Formats": [
+    "DVD"
+   ],
+   "Year": 2011,
+   "Stories": [
+    "S66",
+    "S48",
+    "S133"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "DVD14",
+   "Name": "Revisitations 3",
+   "Kind": "Classic box set",
+   "Formats": [
+    "DVD"
+   ],
+   "Year": 2012,
+   "Stories": [
+    "S65",
+    "S90",
+    "S37"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "DVD15",
+   "Name": "Cybermen",
+   "Kind": "Classic box set",
+   "Formats": [
+    "DVD"
+   ],
+   "Year": 2009,
+   "Stories": [
+    "S79",
+    "S150"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "DVD16",
+   "Name": "K9 Tales",
+   "Kind": "Classic box set",
+   "Formats": [
+    "DVD"
+   ],
+   "Year": 2008,
+   "Stories": [
+    "S93",
+    "K1"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "DVD17",
+   "Name": "The Key to Time",
+   "Kind": "Classic box set",
+   "Formats": [
+    "DVD"
+   ],
+   "Year": 2007,
+   "Stories": [
+    "S98",
+    "S99",
+    "S100",
+    "S101",
+    "S102",
+    "S103"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "DVD18",
+   "Name": "The Legacy Box",
+   "Kind": "Classic box set",
+   "Formats": [
+    "DVD"
+   ],
+   "Year": 2013,
+   "Stories": [
+    "S108x"
+   ],
+   "Note": "Shada as it was left in 1979, with a documentary."
+  },
+  {
+   "Id": "DVD19",
+   "Name": "The E-Space Trilogy",
+   "Kind": "Classic box set",
+   "Formats": [
+    "DVD"
+   ],
+   "Year": 2009,
+   "Stories": [
+    "S111",
+    "S112",
+    "S113"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "DVD20",
+   "Name": "New Beginnings",
+   "Kind": "Classic box set",
+   "Formats": [
+    "DVD"
+   ],
+   "Year": 2007,
+   "Stories": [
+    "S114",
+    "S115",
+    "S116"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "DVD21",
+   "Name": "Mara Tales",
+   "Kind": "Classic box set",
+   "Formats": [
+    "DVD"
+   ],
+   "Year": 2011,
+   "Stories": [
+    "S118",
+    "S124"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "DVD22",
+   "Name": "Time-Flight / Arc of Infinity",
+   "Kind": "Classic box set",
+   "Formats": [
+    "DVD"
+   ],
+   "Year": 2009,
+   "Stories": [
+    "S122",
+    "S123"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "DVD23",
+   "Name": "The Black Guardian Trilogy",
+   "Kind": "Classic box set",
+   "Formats": [
+    "DVD"
+   ],
+   "Year": 2009,
+   "Stories": [
+    "S125",
+    "S126",
+    "S127"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "DVD24",
+   "Name": "Kamelion Tales",
+   "Kind": "Classic box set",
+   "Formats": [
+    "DVD"
+   ],
+   "Year": 2010,
+   "Stories": [
+    "S128",
+    "S134"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "DVD25",
+   "Name": "The Trial of a Time Lord",
+   "Kind": "Classic box set",
+   "Formats": [
+    "DVD"
+   ],
+   "Year": 2008,
+   "Stories": [
+    "S143a",
+    "S143b",
+    "S143c",
+    "S143d"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "DVD26",
+   "Name": "Ace Adventures",
+   "Kind": "Classic box set",
+   "Formats": [
+    "DVD"
+   ],
+   "Year": 2010,
+   "Stories": [
+    "S149",
+    "S147"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "DVD27",
+   "Name": "The Complete Davros Collection",
+   "Kind": "Compilation",
+   "Formats": [
+    "DVD"
+   ],
+   "Year": 2007,
+   "Stories": [
+    "S78",
+    "S104",
+    "S133",
+    "S142",
+    "S148"
+   ],
+   "Note": "Also has Big Finish audio plays, which this list does not cover."
+  },
+  {
+   "Id": "DVD28",
+   "Name": "The Third Doctor Collection",
+   "Kind": "Compilation",
+   "Formats": [
+    "DVD"
+   ],
+   "Year": 2006,
+   "Stories": [
+    "S51",
+    "S54",
+    "S57",
+    "S65",
+    "S66",
+    "S69"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "DVD29",
+   "Name": "40th Anniversary Set",
+   "Kind": "Compilation",
+   "Formats": [
+    "DVD"
+   ],
+   "Year": 2003,
+   "Stories": [
+    "S10",
+    "S133",
+    "S148"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "DVD30",
+   "Name": "Regeneration",
+   "Kind": "Compilation",
+   "Formats": [
+    "DVD"
+   ],
+   "Year": 2013,
+   "Stories": [
+    "S29",
+    "S50",
+    "S74",
+    "S115",
+    "S135",
+    "S144",
+    "S156",
+    "S166a",
+    "S166b",
+    "S202a",
+    "S202b"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "SER1",
+   "Name": "Doctor Who: The Complete Series 1",
+   "Kind": "Complete series",
+   "Formats": [
+    "DVD",
+    "Blu-ray"
+   ],
+   "Year": null,
+   "Stories": [
+    "S157",
+    "S158",
+    "S159",
+    "S160a",
+    "S160b",
+    "S161",
+    "S162",
+    "S163",
+    "S164a",
+    "S164b",
+    "S165",
+    "S166a",
+    "S166b"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "SER2",
+   "Name": "Doctor Who: The Complete Series 2",
+   "Kind": "Complete series",
+   "Formats": [
+    "DVD",
+    "Blu-ray"
+   ],
+   "Year": null,
+   "Stories": [
+    "S167",
+    "S168",
+    "S169",
+    "S170",
+    "S171",
+    "S172a",
+    "S172b",
+    "S173",
+    "S174a",
+    "S174b",
+    "S175",
+    "S176",
+    "S177a",
+    "S177b"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "SER3",
+   "Name": "Doctor Who: The Complete Series 3",
+   "Kind": "Complete series",
+   "Formats": [
+    "DVD",
+    "Blu-ray"
+   ],
+   "Year": null,
+   "Stories": [
+    "S178",
+    "S179",
+    "S180",
+    "S181",
+    "S182a",
+    "S182b",
+    "S183",
+    "S184",
+    "S185a",
+    "S185b",
+    "S186",
+    "S187a",
+    "S187b",
+    "S187c"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "SER4",
+   "Name": "Doctor Who: The Complete Series 4",
+   "Kind": "Complete series",
+   "Formats": [
+    "DVD",
+    "Blu-ray"
+   ],
+   "Year": null,
+   "Stories": [
+    "S188",
+    "S189",
+    "S190",
+    "S191",
+    "S192a",
+    "S192b",
+    "S193",
+    "S194",
+    "S195a",
+    "S195b",
+    "S196",
+    "S197",
+    "S198a",
+    "S198b"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "SER5",
+   "Name": "Doctor Who: The Complete Series 5",
+   "Kind": "Complete series",
+   "Formats": [
+    "DVD",
+    "Blu-ray"
+   ],
+   "Year": null,
+   "Stories": [
+    "S203",
+    "S204",
+    "S205",
+    "S206a",
+    "S206b",
+    "S207",
+    "S208",
+    "S209a",
+    "S209b",
+    "S210",
+    "S211",
+    "S212a",
+    "S212b"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "SER6",
+   "Name": "Doctor Who: The Complete Series 6",
+   "Kind": "Complete series",
+   "Formats": [
+    "DVD",
+    "Blu-ray"
+   ],
+   "Year": null,
+   "Stories": [
+    "S213",
+    "S214a",
+    "S214b",
+    "S215",
+    "S216",
+    "S217a",
+    "S217b",
+    "S218",
+    "S219",
+    "S220",
+    "S221",
+    "S222",
+    "S223",
+    "S224"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "SER7",
+   "Name": "Doctor Who: The Complete Series 7",
+   "Kind": "Complete series",
+   "Formats": [
+    "DVD",
+    "Blu-ray"
+   ],
+   "Year": null,
+   "Stories": [
+    "S225",
+    "S226",
+    "S227",
+    "S228",
+    "S229",
+    "S230",
+    "S231",
+    "S232",
+    "S233",
+    "S234",
+    "S235",
+    "S236",
+    "S237",
+    "S238",
+    "S239"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "SER8",
+   "Name": "Doctor Who: The Complete Series 8",
+   "Kind": "Complete series",
+   "Formats": [
+    "DVD",
+    "Blu-ray"
+   ],
+   "Year": null,
+   "Stories": [
+    "S242",
+    "S243",
+    "S244",
+    "S245",
+    "S246",
+    "S247",
+    "S248",
+    "S249",
+    "S250",
+    "S251",
+    "S252a",
+    "S252b"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "SER9",
+   "Name": "Doctor Who: The Complete Series 9",
+   "Kind": "Complete series",
+   "Formats": [
+    "DVD",
+    "Blu-ray"
+   ],
+   "Year": null,
+   "Stories": [
+    "S253",
+    "S254a",
+    "S254b",
+    "S255a",
+    "S255b",
+    "S256",
+    "S257",
+    "S258a",
+    "S258b",
+    "S259",
+    "S260",
+    "S261",
+    "S262",
+    "S263"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "SER10",
+   "Name": "Doctor Who: The Complete Series 10",
+   "Kind": "Complete series",
+   "Formats": [
+    "DVD",
+    "Blu-ray"
+   ],
+   "Year": null,
+   "Stories": [
+    "S264",
+    "S265",
+    "S266",
+    "S267",
+    "S268",
+    "S269",
+    "S270",
+    "S271",
+    "S272",
+    "S273",
+    "S274",
+    "S275a",
+    "S275b",
+    "S276"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "SER11",
+   "Name": "Doctor Who: The Complete Series 11",
+   "Kind": "Complete series",
+   "Formats": [
+    "DVD",
+    "Blu-ray"
+   ],
+   "Year": null,
+   "Stories": [
+    "S277",
+    "S278",
+    "S279",
+    "S280",
+    "S281",
+    "S282",
+    "S283",
+    "S284",
+    "S285",
+    "S286",
+    "S287"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "SER12",
+   "Name": "Doctor Who: The Complete Series 12",
+   "Kind": "Complete series",
+   "Formats": [
+    "DVD",
+    "Blu-ray"
+   ],
+   "Year": null,
+   "Stories": [
+    "S288a",
+    "S288b",
+    "S289",
+    "S290",
+    "S291",
+    "S292",
+    "S293",
+    "S294",
+    "S295a",
+    "S295b",
+    "S296"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "SER13",
+   "Name": "Doctor Who: The Complete Series 13",
+   "Kind": "Complete series",
+   "Formats": [
+    "DVD",
+    "Blu-ray"
+   ],
+   "Year": null,
+   "Stories": [
+    "S297a",
+    "S297b",
+    "S297c",
+    "S297d",
+    "S297e",
+    "S297f"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "SER14",
+   "Name": "Doctor Who: The Complete Series 14",
+   "Kind": "Complete series",
+   "Formats": [
+    "DVD",
+    "Blu-ray"
+   ],
+   "Year": null,
+   "Stories": [
+    "S304",
+    "S305",
+    "S306",
+    "S307",
+    "S308",
+    "S309",
+    "S310",
+    "S311a",
+    "S311b"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "SER15",
+   "Name": "Doctor Who: The Complete Series 15",
+   "Kind": "Complete series",
+   "Formats": [
+    "DVD",
+    "Blu-ray"
+   ],
+   "Year": null,
+   "Stories": [
+    "S312",
+    "S313",
+    "S314",
+    "S315",
+    "S316",
+    "S317",
+    "S318",
+    "S319a",
+    "S319b"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "SP2008",
+   "Name": "Doctor Who: The Complete Specials (2008–2010)",
+   "Kind": "Complete series",
+   "Formats": [
+    "DVD",
+    "Blu-ray"
+   ],
+   "Year": null,
+   "Stories": [
+    "S199",
+    "S200",
+    "S201",
+    "S202a",
+    "S202b"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "SP2023",
+   "Name": "Doctor Who: The 60th Anniversary Specials (2023)",
+   "Kind": "Complete series",
+   "Formats": [
+    "DVD",
+    "Blu-ray"
+   ],
+   "Year": null,
+   "Stories": [
+    "S301",
+    "S302",
+    "S303"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "XMAS10",
+   "Name": "The Ten Christmas Specials",
+   "Kind": "Compilation",
+   "Formats": [
+    "DVD",
+    "Blu-ray"
+   ],
+   "Year": 2015,
+   "Stories": [
+    "S167",
+    "S178",
+    "S188",
+    "S199",
+    "S202a",
+    "S202b",
+    "S213",
+    "S225",
+    "S231",
+    "S241",
+    "S253"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "TWSeries1",
+   "Name": "Torchwood: Series 1",
+   "Kind": "Complete series",
+   "Formats": [
+    "DVD",
+    "Blu-ray"
+   ],
+   "Year": null,
+   "Stories": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T6",
+    "T7",
+    "T8",
+    "T9",
+    "T10",
+    "T11",
+    "T12",
+    "T13"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "TWSeries2",
+   "Name": "Torchwood: Series 2",
+   "Kind": "Complete series",
+   "Formats": [
+    "DVD",
+    "Blu-ray"
+   ],
+   "Year": null,
+   "Stories": [
+    "T14",
+    "T15",
+    "T16",
+    "T17",
+    "T18",
+    "T19",
+    "T20",
+    "T21",
+    "T22",
+    "T23",
+    "T24",
+    "T25",
+    "T26"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "TWChildrenofEarth",
+   "Name": "Torchwood: Children of Earth",
+   "Kind": "Complete series",
+   "Formats": [
+    "DVD",
+    "Blu-ray"
+   ],
+   "Year": null,
+   "Stories": [
+    "T27",
+    "T28",
+    "T29",
+    "T30",
+    "T31"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "TWMiracleDay",
+   "Name": "Torchwood: Miracle Day",
+   "Kind": "Complete series",
+   "Formats": [
+    "DVD",
+    "Blu-ray"
+   ],
+   "Year": null,
+   "Stories": [
+    "T32",
+    "T33",
+    "T34",
+    "T35",
+    "T36",
+    "T37",
+    "T38",
+    "T39",
+    "T40",
+    "T41"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "SJA1",
+   "Name": "The Sarah Jane Adventures: Series 1",
+   "Kind": "Complete series",
+   "Formats": [
+    "DVD",
+    "Blu-ray"
+   ],
+   "Year": null,
+   "Stories": [
+    "J1",
+    "J2",
+    "J3",
+    "J4",
+    "J5",
+    "J6"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "SJA2",
+   "Name": "The Sarah Jane Adventures: Series 2",
+   "Kind": "Complete series",
+   "Formats": [
+    "DVD",
+    "Blu-ray"
+   ],
+   "Year": null,
+   "Stories": [
+    "J7",
+    "J8",
+    "J9",
+    "J10",
+    "J11",
+    "J12"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "SJA3",
+   "Name": "The Sarah Jane Adventures: Series 3",
+   "Kind": "Complete series",
+   "Formats": [
+    "DVD",
+    "Blu-ray"
+   ],
+   "Year": null,
+   "Stories": [
+    "J13",
+    "J14",
+    "J15",
+    "J16",
+    "J17",
+    "J18"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "SJA4",
+   "Name": "The Sarah Jane Adventures: Series 4",
+   "Kind": "Complete series",
+   "Formats": [
+    "DVD",
+    "Blu-ray"
+   ],
+   "Year": null,
+   "Stories": [
+    "J19",
+    "J20",
+    "J21",
+    "J22",
+    "J23",
+    "J24"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "SJA5",
+   "Name": "The Sarah Jane Adventures: Series 5",
+   "Kind": "Complete series",
+   "Formats": [
+    "DVD",
+    "Blu-ray"
+   ],
+   "Year": null,
+   "Stories": [
+    "J25",
+    "J26",
+    "J27"
+   ],
+   "Note": ""
+  },
+  {
+   "Id": "CLASS1",
+   "Name": "Class: The Complete Series",
+   "Kind": "Complete series",
+   "Formats": [
+    "DVD",
+    "Blu-ray"
+   ],
+   "Year": 2017,
+   "Stories": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C8"
+   ],
+   "Note": ""
+  }
+ ]
+}

@@ -16,6 +16,7 @@ First release.
 - A list on the left of every Doctor and every spin-off, each with how many you own and a progress bar.
 - Tabs for Everything, Own, Still to get, Missing episodes and My stories; find (with Clear) and sort by broadcast order or A to Z.
 - Missing-episode badges on the 26 classic stories with episodes missing from the BBC archive, saying how many are missing and whether they've been animated (can be turned off in Settings).
-- Add story for anything not on the list, such as a documentary, a box set or a new episode.
+- Box sets: 77 DVD and Blu-ray sets (every season of The Collection on Blu-ray, the classic DVD box sets, the complete-series sets of the modern series and the spin-offs, and compilations). Tick a set and every story in it is ticked as owned, on DVD or Blu-ray; each story shows the sets it's in.
+- Add story for anything not on the list, such as a documentary, an audio drama or a new episode.
 - Export the list (or just what you own) as a spreadsheet, and back up or restore your checklist.
 - Light, dark or the same as Windows, slim scroll bars, Help (F1) and About.

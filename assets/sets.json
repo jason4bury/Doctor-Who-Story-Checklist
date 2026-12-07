@@ -1030,6 +1030,22 @@
    "Note": "The tenth special, Last Christmas, is a Twelfth Doctor story, so it is not on this list."
   },
   {
+   "Id": "FIFTY",
+   "Name": "Doctor Who: 50th Anniversary Collector's Edition",
+   "Kind": "Compilation",
+   "Formats": [
+    "DVD",
+    "Blu-ray"
+   ],
+   "Year": 2014,
+   "Stories": [
+    "S239",
+    "S240",
+    "S241"
+   ],
+   "Note": "Also has The Night of the Doctor and The Last Day (short prequels), An Adventure in Space and Time, The Five(ish) Doctors Reboot, The Ultimate Guide and the 2013 Doctor Who Prom, which aren't on this list."
+  },
+  {
    "Id": "TWSeries1",
    "Name": "Torchwood: Series 1",
    "Kind": "Complete series",
@@ -1211,27 +1227,6 @@
     "J25",
     "J26",
     "J27"
-   ],
-   "Note": ""
-  },
-  {
-   "Id": "CLASS1",
-   "Name": "Class: The Complete Series",
-   "Kind": "Complete series",
-   "Formats": [
-    "DVD",
-    "Blu-ray"
-   ],
-   "Year": 2017,
-   "Stories": [
-    "C1",
-    "C2",
-    "C3",
-    "C4",
-    "C5",
-    "C6",
-    "C7",
-    "C8"
    ],
    "Note": ""
   }

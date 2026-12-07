@@ -13,7 +13,7 @@ Tick off the Doctor Who stories you own, from the First Doctor to the Eleventh, 
 Doctor Who Story Checklist is a PowerShell/WPF tool that lists every Doctor Who story shown on television from the First Doctor to the Eleventh, and the spin-offs, so you can tick off the ones you own and see at a glance what's still to get.
 
 - **Every story built in**: all 159 classic serials (1963 to 1989, with Shada), the 1996 TV film and the 104 modern episodes and specials from the Ninth, Tenth and Eleventh Doctors (2005 to 2013), in broadcast order, grouped by season and series, with the Doctor, when it was first shown, how many parts and who wrote it.
-- **The spin-offs too**: K9 and Company, Torchwood, The Sarah Jane Adventures and Class.
+- **The spin-offs too**: K9 and Company, Torchwood and The Sarah Jane Adventures.
 - **One click to tick**: the round tick at the start of a row (or Space) says you own it. Say what you own it on (VHS, DVD, Blu-ray, Digital or Audio) and keep notes. Everything is saved straight away.
 - **Box sets**: 68 DVD and Blu-ray sets, from every season of The Collection on Blu-ray and the classic DVD box sets (The Key to Time, The E-Space Trilogy and the rest) to the complete-series sets of the modern series and the spin-offs. Tick a set and every story in it is ticked too; each story shows which sets it's in.
 - **Doctor by Doctor**: every Doctor and every spin-off down the side, each with how many you own and a progress bar.
@@ -70,7 +70,7 @@ Double-click **Build.cmd** in the repo folder. It reads `build.json`, checks eve
 
 **Settings** has the missing-episode badges on or off and the look (Light, Dark or the same as Windows).
 
-**The story list** is `assets\stories.json` and the box sets are `assets\sets.json`, made from Wikipedia's Doctor Who episode lists, its Doctor Who missing episodes article and its Torchwood, The Sarah Jane Adventures, Class and K-9 and Company articles and its list of Doctor Who home video releases (facts only: titles, dates, parts, writers and what's in each set), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). *Doctor Who* is a BBC programme; this app isn't made by or linked with the BBC, and it has no BBC logos or artwork.
+**The story list** is `assets\stories.json` and the box sets are `assets\sets.json`, made from Wikipedia's Doctor Who episode lists, its Doctor Who missing episodes article and its Torchwood, The Sarah Jane Adventures and K-9 and Company articles and its list of Doctor Who home video releases (facts only: titles, dates, parts, writers and what's in each set), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). *Doctor Who* is a BBC programme; this app isn't made by or linked with the BBC, and it has no BBC logos or artwork.
 
 ## 📝 Changelog
 

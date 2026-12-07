@@ -11,7 +11,7 @@ First release.
 
 ### Added
 - Every Doctor Who story on television from the First Doctor to the Eleventh built in: the 159 classic serials (1963 to 1989, with Shada), the 1996 TV film and the 104 modern episodes and specials (2005 to 2013, up to The Time of the Doctor), in broadcast order with the Doctor, season or series, first showing, parts and writer.
-- The spin-offs: K9 and Company, Torchwood (41 episodes), The Sarah Jane Adventures (28 stories) and Class (8 episodes).
+- The spin-offs: K9 and Company, Torchwood (41 episodes) and The Sarah Jane Adventures (28 stories).
 - A round tick on every row for the stories you own, plus what you own them on (VHS, DVD, Blu-ray, Digital or Audio) and notes, saved straight away.
 - A list on the left of every Doctor and every spin-off, each with how many you own and a progress bar.
 - Tabs for Everything, Own, Still to get, Missing episodes and My stories; find (with Clear) and sort by broadcast order or A to Z.

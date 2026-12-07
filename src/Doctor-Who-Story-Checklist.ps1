@@ -1160,7 +1160,7 @@ STYLES
               <TextBlock x:Name="DtHead" Foreground="{Accent}" FontSize="12" FontWeight="SemiBold"/>
               <TextBlock x:Name="DtTitle" FontSize="21" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,2,0,0"/>
               <TextBlock x:Name="DtDoctor" Foreground="{Soft}" TextWrapping="Wrap" Margin="0,2,0,0"/>
-              <TextBlock x:Name="DtSummary" TextWrapping="Wrap" LineHeight="21" Margin="0,10,0,0"/>
+              <TextBlock x:Name="DtSummary" TextWrapping="Wrap" TextTrimming="WordEllipsis" LineHeight="20" LineStackingStrategy="BlockLineHeight" MaxHeight="60" FontSize="13.5" Margin="0,10,0,0"/>
               <TextBlock x:Name="DtFacts" TextWrapping="Wrap" LineHeight="21" Margin="0,10,0,0"/>
               <Border x:Name="DtMissBox" CornerRadius="8" BorderBrush="{Warn}" BorderThickness="1.5" Padding="12,9" Margin="0,12,0,0">
                 <TextBlock x:Name="DtMiss" TextWrapping="Wrap" LineHeight="20"/>
@@ -1425,6 +1425,7 @@ function Show-Detail {
         $sets = @($script:InSets[$s.Id])
         if (-not $s.IsSet -and $sets.Count -and $sets[0]) { $facts += 'In box sets: ' + (@($sets | ForEach-Object { $_.Title + $(if (Test-Own $_) { ' (you own it)' } else { '' }) }) -join '; ') }
         $ui.DtSummary.Text = $s.Summary
+        $ui.DtSummary.ToolTip = if ($s.Summary) { $s.Summary } else { $null }
         $ui.DtSummary.Visibility = if ($s.Summary) { 'Visible' } else { 'Collapsed' }
         $ui.DtFacts.Foreground = Get-Brush $(if ($s.Summary) { 'Soft' } else { 'Ink' })
         $ui.DtFacts.Text = $facts -join "`n"

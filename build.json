@@ -1,0 +1,22 @@
+{
+  "AppName": "Doctor Who Story Checklist",
+  "EntryScript": "src\\Doctor-Who-Story-Checklist.ps1",
+  "Icon": "assets\\Doctor-Who-Story-Checklist.ico",
+  "Side": "Home",
+  "Description": "PowerShell/WPF tool for ticking off the Doctor Who stories you own",
+  "RequireAdmin": false,
+  "Release": {
+    "Files": {
+      "Doctor-Who-Story-Checklist.ps1": "src\\Doctor-Who-Story-Checklist.ps1",
+      "New-DoctorWhoStoryChecklistShortcut.ps1": "src\\New-DoctorWhoStoryChecklistShortcut.ps1",
+      "Doctor Who Story Checklist.cmd": "release\\Doctor Who Story Checklist.cmd",
+      "assets\\Doctor-Who-Story-Checklist.ico": "assets\\Doctor-Who-Story-Checklist.ico",
+      "assets\\Doctor-Who-Story-Checklist.png": "assets\\Doctor-Who-Story-Checklist.png",
+      "assets\\stories.json": "assets\\stories.json",
+      "README.md": "README.md",
+      "CHANGELOG.md": "CHANGELOG.md",
+      "LICENSE": "LICENSE"
+    },
+    "Shortcut": "New-DoctorWhoStoryChecklistShortcut.ps1"
+  }
+}

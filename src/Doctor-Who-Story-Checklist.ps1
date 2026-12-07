@@ -555,7 +555,7 @@ Notes: anything you like. It's saved as you type.
 Everything is saved straight away; there's no Save button.
 
 BOX SETS
-Box sets, near the bottom of the list on the left, lists the DVD and Blu-ray sets: every season of The Collection on Blu-ray, the classic DVD box sets (such as The Key to Time and The E-Space Trilogy), the complete-series sets of the modern series, and compilations such as Regeneration.
+Box sets, near the bottom of the list on the left, lists the DVD and Blu-ray sets: every season of The Collection on Blu-ray, the classic DVD box sets (such as The Key to Time and The E-Space Trilogy), and compilations such as Regeneration.
 Tick a set (or press Space) when you own it, and every story in it is ticked as owned too. Its details list the stories in it, which of them you own, and what the set is on (for a set that came out on DVD and Blu-ray, tick the one you have; the stories get that tick too). Taking a set's tick off leaves its stories ticked, in case you have them some other way; take those ticks off one by one if you need to.
 
 MISSING EPISODES
@@ -1170,7 +1170,11 @@ STYLES
                         <TextBlock DockPanel.Dock="Right" Foreground="{Soft}" FontSize="12" VerticalAlignment="Bottom">
                           <TextBlock.Style><Style TargetType="TextBlock">
                             <Setter Property="Text" Value="{Binding ItemCount, StringFormat={}{0} stories}"/>
-                            <Style.Triggers><DataTrigger Binding="{Binding ItemCount}" Value="1"><Setter Property="Text" Value="1 story"/></DataTrigger></Style.Triggers>
+                            <Style.Triggers>
+                              <DataTrigger Binding="{Binding ItemCount}" Value="1"><Setter Property="Text" Value="1 story"/></DataTrigger>
+                              <DataTrigger Binding="{Binding Items[0].Story.IsSet}" Value="True"><Setter Property="Text" Value="{Binding ItemCount, StringFormat={}{0} sets}"/></DataTrigger>
+                              <MultiDataTrigger><MultiDataTrigger.Conditions><Condition Binding="{Binding Items[0].Story.IsSet}" Value="True"/><Condition Binding="{Binding ItemCount}" Value="1"/></MultiDataTrigger.Conditions><Setter Property="Text" Value="1 set"/></MultiDataTrigger>
+                            </Style.Triggers>
                           </Style></TextBlock.Style>
                         </TextBlock>
                         <TextBlock Text="{Binding Name}" Foreground="{Accent}" FontWeight="SemiBold" FontSize="13"/>

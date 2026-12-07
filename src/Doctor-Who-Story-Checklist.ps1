@@ -547,7 +547,7 @@ Click the round tick at the start of a row (or press Space) to say you own that 
 The tabs show Everything, Own, Still to get, Missing (the stories with missing episodes) and My stories. The list on the left shows one Doctor's stories, or K9 and Company, with how many of them you own. Find shows only the stories with all the words you type (title, writer, Doctor, season, the summary and your notes); Clear empties it. Sort puts them in broadcast order or A to Z.
 
 A STORY'S DETAILS
-Pick a story to see what happens in it (a short summary), when it was first shown, how many parts it has and who wrote it. Below that is your checklist for it:
+Pick a story to see what happens in it (a short summary; click it to read a longer one), when it was first shown, how many parts it has and who wrote it. Below that is your checklist for it:
 I own it: the same as the round tick in the list.
 On: VHS, DVD, Blu-ray, Digital or Audio (tick as many as you like; ticking one ticks I own it too).
 In box sets: the DVD and Blu-ray sets the story is in, if any.
@@ -574,6 +574,39 @@ WHERE YOUR CHECKLIST IS KEPT
 Everything you tick is kept on this PC in %APPDATA%\Doctor Who Story Checklist: checklist.json, settings.json and the Backups folder. About shows the full path. Nothing is sent anywhere.
 The story list, the short summaries and the box sets come with the app and are made from Wikipedia's Doctor Who and K-9 and Company articles and its list of Doctor Who home video releases. Doctor Who is a BBC programme; this app isn't made by or linked with the BBC.
 '@
+
+function Show-StoryPlot($Story) {
+    <# The longer summary of a story, in a window of its own (click the short one in the details). #>
+    if (-not $Story -or -not $Story.Plot) { return }
+    $x = @'
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="620" SizeToContent="Height" MaxHeight="700" ResizeMode="NoResize" ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
+        FontFamily="Segoe UI" FontSize="14" Background="{Card}" Foreground="{Ink}">
+  <Window.Resources>
+STYLES
+  </Window.Resources>
+  <DockPanel Margin="22,16,22,16">
+    <TextBlock x:Name="PlotHead" DockPanel.Dock="Top" Foreground="{Accent}" FontSize="12" FontWeight="SemiBold"/>
+    <TextBlock x:Name="PlotTitle" DockPanel.Dock="Top" FontSize="21" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,2,0,0"/>
+    <TextBlock x:Name="PlotWho" DockPanel.Dock="Top" Foreground="{Soft}" TextWrapping="Wrap" Margin="0,2,0,12"/>
+    <DockPanel DockPanel.Dock="Bottom" Margin="0,16,0,0">
+      <Button x:Name="PlotClose" DockPanel.Dock="Right" Content="Close" MinWidth="80" Margin="0" IsCancel="True" IsDefault="True"/>
+      <TextBlock x:Name="PlotSource" Text="Summary from Wikipedia (CC BY-SA 4.0)" Foreground="{Soft}" FontSize="12" VerticalAlignment="Center"/>
+    </DockPanel>
+    <ScrollViewer VerticalScrollBarVisibility="Auto"><TextBlock x:Name="PlotText" TextWrapping="Wrap" LineHeight="22" Margin="0,0,8,0"/></ScrollViewer>
+  </DockPanel>
+</Window>
+'@
+    $w = New-XamlWindow $x $script:Window
+    $w.Title = $Story.Title
+    $w.FindName('PlotHead').Text = $script:UI.DtHead.Text
+    $w.FindName('PlotTitle').Text = $Story.Title
+    $w.FindName('PlotWho').Text = $script:UI.DtDoctor.Text
+    $w.FindName('PlotText').Text = $Story.Plot
+    if ($Story.Plot -eq $Story.Summary) { $w.FindName('PlotSource').Visibility = 'Collapsed' }
+    $w.FindName('PlotClose').Add_Click({ [Windows.Window]::GetWindow($this).Close() })
+    [void]$w.ShowDialog()
+}
 
 function Show-Help {
     $x = @'
@@ -651,7 +684,7 @@ function Read-Stories {
         $st = [pscustomobject]@{
                 Id = [string]$s.Id; No = [string]$s.No; Title = [string]$s.Title; DoctorNo = [int]$s.DoctorNo; Show = $show; Season = [string]$s.Season; Era = [string]$s.Era
                 Special = [bool]$s.Special; Aired = [string]$s.Aired; Year = $year; Parts = $(if ($s.Parts) { [int]$s.Parts } else { 0 }); Writer = [string]$s.Writer
-                Note = [string]$s.Note; Summary = [string]$s.Summary; Missing = $(if ($s.Missing) { [int]$s.Missing } else { 0 }); MissingWhich = [string]$s.MissingWhich; Animated = $(if ($s.Animated) { [int]$s.Animated } else { 0 })
+                Note = [string]$s.Note; Summary = [string]$s.Summary; Plot = $(if ($s.Plot) { [string]$s.Plot } else { [string]$s.Summary }); Missing = $(if ($s.Missing) { [int]$s.Missing } else { 0 }); MissingWhich = [string]$s.MissingWhich; Animated = $(if ($s.Animated) { [int]$s.Animated } else { 0 })
                 Mine = $false; Kind = 'TV episode'; Range = ''; Order = ''; Group = ''; IsSet = $false }
         $st.Order = Get-SortKey $st
         $script:Stories.Add($st)
@@ -689,7 +722,7 @@ function Read-Sets {
         if (-not $fmts.Count) { $fmts = @('DVD') }
         $script:Sets.Add([pscustomobject]@{
                 Id = "B:$($b.Id)"; No = ''; Title = [string]$b.Name; DoctorNo = 0; Show = ''; Season = ''; Era = 'Set'
-                Special = $false; Aired = ''; Year = $(if ($b.Year) { [int]$b.Year } else { 0 }); Parts = 0; Writer = ''; Note = [string]$b.Note; Summary = ''
+                Special = $false; Aired = ''; Year = $(if ($b.Year) { [int]$b.Year } else { 0 }); Parts = 0; Writer = ''; Note = [string]$b.Note; Summary = ''; Plot = ''
                 Missing = 0; MissingWhich = ''; Animated = 0; Mine = $false; Kind = $kind; Range = ''
                 Order = ('B{0}{1:D4}' -f [array]::IndexOf($script:SetKinds, $kind), $n); Group = $script:SetGroups[$kind]
                 IsSet = $true; Formats = $fmts; StoryIds = $ids })
@@ -713,7 +746,7 @@ function ConvertTo-MyStory($o) {
     $year = Get-Int $o.Year
     return [pscustomobject]@{
         Id = $(if ("$($o.Id)" -match '^M\w+$') { "$($o.Id)" } else { New-Id }); No = "$($o.No)"; Title = "$($o.Title)"; DoctorNo = $doc; Show = ''; Season = ''; Era = 'Mine'
-        Special = $false; Aired = ''; Year = $year; Parts = 0; Writer = "$($o.Writer)"; Note = ''; Summary = ''; Missing = 0; MissingWhich = ''; Animated = 0
+        Special = $false; Aired = ''; Year = $year; Parts = 0; Writer = "$($o.Writer)"; Note = ''; Summary = ''; Plot = ''; Missing = 0; MissingWhich = ''; Animated = 0
         Mine = $true; Kind = $kind; Range = "$($o.Range)"; Order = ''; Group = ''; IsSet = $false }
 }
 
@@ -1160,7 +1193,7 @@ STYLES
               <TextBlock x:Name="DtHead" Foreground="{Accent}" FontSize="12" FontWeight="SemiBold"/>
               <TextBlock x:Name="DtTitle" FontSize="21" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,2,0,0"/>
               <TextBlock x:Name="DtDoctor" Foreground="{Soft}" TextWrapping="Wrap" Margin="0,2,0,0"/>
-              <TextBlock x:Name="DtSummary" TextWrapping="Wrap" TextTrimming="WordEllipsis" LineHeight="20" LineStackingStrategy="BlockLineHeight" MaxHeight="60" FontSize="13.5" Margin="0,10,0,0"/>
+              <TextBlock x:Name="DtSummary" TextWrapping="Wrap" TextTrimming="WordEllipsis" LineHeight="20" LineStackingStrategy="BlockLineHeight" MaxHeight="60" FontSize="13.5" Margin="0,10,0,0" Cursor="Hand"/>
               <TextBlock x:Name="DtFacts" TextWrapping="Wrap" LineHeight="21" Margin="0,10,0,0"/>
               <Border x:Name="DtMissBox" CornerRadius="8" BorderBrush="{Warn}" BorderThickness="1.5" Padding="12,9" Margin="0,12,0,0">
                 <TextBlock x:Name="DtMiss" TextWrapping="Wrap" LineHeight="20"/>
@@ -1425,7 +1458,7 @@ function Show-Detail {
         $sets = @($script:InSets[$s.Id])
         if (-not $s.IsSet -and $sets.Count -and $sets[0]) { $facts += 'In box sets: ' + (@($sets | ForEach-Object { $_.Title + $(if (Test-Own $_) { ' (you own it)' } else { '' }) }) -join '; ') }
         $ui.DtSummary.Text = $s.Summary
-        $ui.DtSummary.ToolTip = if ($s.Summary) { $s.Summary } else { $null }
+        $ui.DtSummary.ToolTip = if ($s.Summary) { 'Click to read more about this story' } else { $null }
         $ui.DtSummary.Visibility = if ($s.Summary) { 'Visible' } else { 'Collapsed' }
         $ui.DtFacts.Foreground = Get-Brush $(if ($s.Summary) { 'Soft' } else { 'Ink' })
         $ui.DtFacts.Text = $facts -join "`n"
@@ -1651,6 +1684,7 @@ try {
         })
     $ui.LstStories.Add_MouseDoubleClick({ if ((Get-SelectedStory) -and (Get-SelectedStory).Mine) { Invoke-Safely { Edit-MyStory } } })
     $ui.BtnEdit.Add_Click({ Invoke-Safely { Edit-MyStory } })
+    $ui.DtSummary.Add_MouseLeftButtonUp({ Invoke-Safely { Show-StoryPlot (Get-SelectedStory) } })
     $ui.BtnRemove.Add_Click({ Invoke-Safely { Remove-MyStory } })
     $ui.DtOwnIt.Add_Click({ $s = Get-SelectedStory; if ($s -and -not $script:DetailLoading) { Invoke-Safely { Set-Own $s ([bool]$ui.DtOwnIt.IsChecked) } } })
     $script:NotesTimer = New-Object Windows.Threading.DispatcherTimer

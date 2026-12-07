@@ -1,4 +1,4 @@
-﻿<p align="center">
+<p align="center">
   <img src="assets/Doctor-Who-Story-Checklist.png" alt="Doctor Who Story Checklist icon" width="128">
 </p>
 
@@ -12,7 +12,7 @@ Tick off the Doctor Who stories you own, from the First Doctor to the Eleventh, 
 
 Doctor Who Story Checklist is a PowerShell/WPF tool that lists every Doctor Who story shown on television from the First Doctor to the Eleventh, and the 1981 spin-off K9 and Company, so you can tick off the ones you own and see at a glance what's still to get.
 
-- **Every story built in**: all 159 classic serials (1963 to 1989, with Shada), the 1996 TV film and the 104 modern episodes and specials from the Ninth, Tenth and Eleventh Doctors (2005 to 2013), in broadcast order, grouped by season and series, with a short summary of what happens, the Doctor, when it was first shown, how many parts and who wrote it.
+- **Every story built in**: all 159 classic serials (1963 to 1989, with Shada), the 1996 TV film and the 104 modern episodes and specials from the Ninth, Tenth and Eleventh Doctors (2005 to 2013), in broadcast order, grouped by season and series, with a short summary of what happens (click it for a longer one), the Doctor, when it was first shown, how many parts and who wrote it.
 - **K9 and Company too**: the 1981 spin-off with Sarah Jane and K9.
 - **One click to tick**: the round tick at the start of a row (or Space) says you own it. Say what you own it on (VHS, DVD, Blu-ray, Digital or Audio) and keep notes. Everything is saved straight away.
 - **Box sets**: 59 DVD and Blu-ray sets, from every season of The Collection on Blu-ray and the classic DVD box sets (The Key to Time, The E-Space Trilogy and the rest) to the complete-series sets of the modern series. Tick a set and every story in it is ticked too; each story shows which sets it's in.

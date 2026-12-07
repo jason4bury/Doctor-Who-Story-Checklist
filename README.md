@@ -4,19 +4,19 @@
 
 # Doctor Who Story Checklist
 
-Tick off the Doctor Who stories you own, from the First Doctor to the Eleventh, and the spin-offs.
+Tick off the Doctor Who stories you own, from the First Doctor to the Eleventh, and K9 and Company.
 
 ![Version](https://img.shields.io/badge/version-v1.00-blue) ![Platform](https://img.shields.io/badge/platform-Windows-0078D6) ![PowerShell](https://img.shields.io/badge/PowerShell-5.1-5391FE) ![Licence](https://img.shields.io/badge/licence-MIT-green) ![Last commit](https://img.shields.io/github/last-commit/jason4bury/Doctor-Who-Story-Checklist)
 
 ## ✨ Features
 
-Doctor Who Story Checklist is a PowerShell/WPF tool that lists every Doctor Who story shown on television from the First Doctor to the Eleventh, and the spin-offs, so you can tick off the ones you own and see at a glance what's still to get.
+Doctor Who Story Checklist is a PowerShell/WPF tool that lists every Doctor Who story shown on television from the First Doctor to the Eleventh, and the 1981 spin-off K9 and Company, so you can tick off the ones you own and see at a glance what's still to get.
 
 - **Every story built in**: all 159 classic serials (1963 to 1989, with Shada), the 1996 TV film and the 104 modern episodes and specials from the Ninth, Tenth and Eleventh Doctors (2005 to 2013), in broadcast order, grouped by season and series, with the Doctor, when it was first shown, how many parts and who wrote it.
-- **The spin-offs too**: K9 and Company and The Sarah Jane Adventures.
+- **K9 and Company too**: the 1981 spin-off with Sarah Jane and K9.
 - **One click to tick**: the round tick at the start of a row (or Space) says you own it. Say what you own it on (VHS, DVD, Blu-ray, Digital or Audio) and keep notes. Everything is saved straight away.
-- **Box sets**: 64 DVD and Blu-ray sets, from every season of The Collection on Blu-ray and the classic DVD box sets (The Key to Time, The E-Space Trilogy and the rest) to the complete-series sets of the modern series and the spin-offs. Tick a set and every story in it is ticked too; each story shows which sets it's in.
-- **Doctor by Doctor**: every Doctor and every spin-off down the side, each with how many you own and a progress bar.
+- **Box sets**: 59 DVD and Blu-ray sets, from every season of The Collection on Blu-ray and the classic DVD box sets (The Key to Time, The E-Space Trilogy and the rest) to the complete-series sets of the modern series. Tick a set and every story in it is ticked too; each story shows which sets it's in.
+- **Doctor by Doctor**: every Doctor (and K9 and Company) down the side, each with how many you own and a progress bar.
 - **Missing episodes**: the 26 classic stories with episodes missing from the BBC archive have a badge saying how many are missing and whether they've been animated.
 - **Tabs, find and sort**: Everything, Own, Still to get, Missing episodes and My stories; find (with Clear) looks in titles, writers, Doctors, seasons and your notes; broadcast order or A to Z.
 - **Add story** for anything not on the list, such as a documentary, an audio drama or an episode newer than this version.
@@ -54,7 +54,7 @@ Double-click **Build.cmd** in the repo folder. It reads `build.json`, checks eve
 ## 🚀 Usage
 
 1. Start Doctor Who Story Checklist (the shortcut, the Start menu, or **Doctor Who Story Checklist.cmd**).
-2. Pick a Doctor or a spin-off on the left, or stay on **Every story**.
+2. Pick a Doctor on the left, or stay on **Every story**.
 3. Click the round tick on each story you own, or pick **Box sets** on the left and tick the sets you have. Pick a story to say what you own it on and to add notes.
 4. **Still to get** shows what's missing from your collection. **Export...** saves it as a spreadsheet to take shopping.
 5. **Backup...** now and then keeps a copy of your checklist.
@@ -70,7 +70,7 @@ Double-click **Build.cmd** in the repo folder. It reads `build.json`, checks eve
 
 **Settings** has the missing-episode badges on or off and the look (Light, Dark or the same as Windows).
 
-**The story list** is `assets\stories.json` and the box sets are `assets\sets.json`, made from Wikipedia's Doctor Who episode lists, its Doctor Who missing episodes article its articles on The Sarah Jane Adventures and K-9 and Company, and its list of Doctor Who home video releases (facts only: titles, dates, parts, writers and what's in each set), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). *Doctor Who* is a BBC programme; this app isn't made by or linked with the BBC, and it has no BBC logos or artwork.
+**The story list** is `assets\stories.json` and the box sets are `assets\sets.json`, made from Wikipedia's Doctor Who episode lists, its Doctor Who missing episodes article, its K-9 and Company article and its list of Doctor Who home video releases (facts only: titles, dates, parts, writers and what's in each set), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). *Doctor Who* is a BBC programme; this app isn't made by or linked with the BBC, and it has no BBC logos or artwork.
 
 ## 📝 Changelog
 

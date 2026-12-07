@@ -1,13 +1,13 @@
 ﻿<#
 .SYNOPSIS
-    Doctor Who Story Checklist - Tick off the Doctor Who stories you own, from the First Doctor to the Eleventh, and the spin-offs.
+    Doctor Who Story Checklist - Tick off the Doctor Who stories you own, from the First Doctor to the Eleventh, and K9 and Company.
 
 .DESCRIPTION
     PowerShell/WPF tool for ticking off the Doctor Who stories you own.
 
     Every television story comes built in (assets\stories.json, with the DVD and Blu-ray box sets in assets\sets.json): the classic serials from 1963 to 1989,
-    the 1996 TV film, the modern episodes and specials up to the Eleventh Doctor, and the spin-offs (K9 and Company and
-    The Sarah Jane Adventures), in broadcast order, with each Doctor, the season or series,
+    the 1996 TV film, the modern episodes and specials up to the Eleventh Doctor, and the spin-off
+    K9 and Company, in broadcast order, with each Doctor, the season or series,
     when it was first shown, how many parts and who wrote it. The classic stories with episodes missing
     from the BBC archive say how many, and whether an animated version was made.
 
@@ -539,12 +539,12 @@ function Show-About {
 # ---------------------------------------------------------------------------
 $script:HelpText = @'
 WHAT IT DOES
-Doctor Who Story Checklist lists every Doctor Who story on television from the First Doctor to the Eleventh, from An Unearthly Child in 1963 to The Time of the Doctor in 2013, with the spin-offs (K9 and Company and The Sarah Jane Adventures), in the order they were first shown. Tick the ones you own, say what you own them on and keep notes, and watch the progress bars fill up Doctor by Doctor.
+Doctor Who Story Checklist lists every Doctor Who story on television from the First Doctor to the Eleventh, from An Unearthly Child in 1963 to The Time of the Doctor in 2013, with the 1981 spin-off K9 and Company, in the order they were first shown. Tick the ones you own, say what you own them on and keep notes, and watch the progress bars fill up Doctor by Doctor.
 
 THE LIST
-The Doctor Who stories are grouped by season (1963 to 1989) and series (2005 to 2013), with the specials and the 1996 TV film in their place; the spin-offs follow, series by series. Each row has the story number, the title, the Doctor (or the spin-off), the year, how many parts and the writer.
+The Doctor Who stories are grouped by season (1963 to 1989) and series (2005 to 2013), with the specials and the 1996 TV film in their place; K9 and Company comes last. Each row has the story number, the title, the Doctor (or the spin-off), the year, how many parts and the writer.
 Click the round tick at the start of a row (or press Space) to say you own that story. Click it again to take the tick off.
-The tabs show Everything, Own, Still to get, Missing (the stories with missing episodes) and My stories. The list on the left shows one Doctor's stories, or one spin-off's, with how many of them you own. Find shows only the stories with all the words you type (title, writer, Doctor, season, notes); Clear empties it. Sort puts them in broadcast order or A to Z.
+The tabs show Everything, Own, Still to get, Missing (the stories with missing episodes) and My stories. The list on the left shows one Doctor's stories, or K9 and Company, with how many of them you own. Find shows only the stories with all the words you type (title, writer, Doctor, season, notes); Clear empties it. Sort puts them in broadcast order or A to Z.
 
 A STORY'S DETAILS
 Pick a story to see when it was first shown, how many parts it has and who wrote it. Below that is your checklist for it:
@@ -555,7 +555,7 @@ Notes: anything you like. It's saved as you type.
 Everything is saved straight away; there's no Save button.
 
 BOX SETS
-Box sets, near the bottom of the list on the left, lists the DVD and Blu-ray sets: every season of The Collection on Blu-ray, the classic DVD box sets (such as The Key to Time and The E-Space Trilogy), the complete-series sets of the modern series and the spin-offs, and compilations such as Regeneration.
+Box sets, near the bottom of the list on the left, lists the DVD and Blu-ray sets: every season of The Collection on Blu-ray, the classic DVD box sets (such as The Key to Time and The E-Space Trilogy), the complete-series sets of the modern series, and compilations such as Regeneration.
 Tick a set (or press Space) when you own it, and every story in it is ticked as owned too. Its details list the stories in it, which of them you own, and what the set is on (for a set that came out on DVD and Blu-ray, tick the one you have; the stories get that tick too). Taking a set's tick off leaves its stories ticked, in case you have them some other way; take those ticks off one by one if you need to.
 
 MISSING EPISODES
@@ -572,7 +572,7 @@ Settings has the missing-episode badges on or off and the look (Light, Dark or t
 
 WHERE YOUR CHECKLIST IS KEPT
 Everything you tick is kept on this PC in %APPDATA%\Doctor Who Story Checklist: checklist.json, settings.json and the Backups folder. About shows the full path. Nothing is sent anywhere.
-The story list and the box sets come with the app and are made from Wikipedia's Doctor Who, The Sarah Jane Adventures and K-9 and Company articles and its list of Doctor Who home video releases. Doctor Who is a BBC programme; this app isn't made by or linked with the BBC.
+The story list and the box sets come with the app and are made from Wikipedia's Doctor Who and K-9 and Company articles and its list of Doctor Who home video releases. Doctor Who is a BBC programme; this app isn't made by or linked with the BBC.
 '@
 
 function Show-Help {
@@ -627,10 +627,10 @@ function Get-Int($Value) { $n = 0; if ([int]::TryParse("$Value", [ref]$n)) { ret
 function New-Id { return 'M' + [guid]::NewGuid().ToString('N').Substring(0, 12) }
 function Get-DoctorName([int]$N) { if ($N -ge 1 -and $N -le $script:Doctors.Count) { return "$($script:Doctors[$N - 1].Name) Doctor" }; return '' }
 
-$script:Shows = @('Doctor Who', 'K9 and Company', 'The Sarah Jane Adventures')
+$script:Shows = @('Doctor Who', 'K9 and Company')
 
 function Get-SortKey($Story) {
-    <# Broadcast order, Doctor Who first and then each spin-off: S104 < S108x (Shada) < S109; S160a < S160b; J1 < J2. #>
+    <# Broadcast order, Doctor Who first and then each spin-off: S104 < S108x (Shada) < S109; S160a < S160b. #>
     $show = [Math]::Max(0, [array]::IndexOf($script:Shows, $Story.Show))
     if ($Story.Id -match '^[A-Z](\d+)(x?)([a-f]?)$') { return ('{0}{1:D4}{2}{3}' -f $show, [int]$Matches[1], $(if ($Matches[2]) { '5' } else { '0' }), $(if ($Matches[3]) { $Matches[3] } else { '-' })) }
     return "$($show)9999"
@@ -1289,7 +1289,7 @@ function Update-Doctors {
     <# The list on the left: everything, each Doctor, each spin-off and my stories, with how many you own. #>
     $all = Get-AllStories
     $items = New-Object System.Collections.ArrayList
-    [void]$items.Add((New-PanelItem 'All' 'Every story' 'Doctor Who and the spin-offs' $all))
+    [void]$items.Add((New-PanelItem 'All' 'Every story' 'Doctor Who and K9 and Company' $all))
     foreach ($d in $script:Doctors) { [void]$items.Add((New-PanelItem "D$($d.N)" "$($d.Name) Doctor" $d.Actor @($all | Where-Object { $_.DoctorNo -eq $d.N }))) }
     foreach ($sh in ($script:Shows | Select-Object -Skip 1)) {
         $set = @($script:Stories.ToArray() | Where-Object { $_.Show -eq $sh })
@@ -1309,7 +1309,7 @@ function Update-Doctors {
     $ownDw = @($dw | Where-Object { Test-Own $_ }).Count
     $ownAll = @($all | Where-Object { Test-Own $_ }).Count
     $pc = if ($dw.Count) { [Math]::Floor(100 * $ownDw / $dw.Count) } else { 0 }
-    $script:UI.TxtSummary.Text = "You own $ownDw of $($dw.Count) Doctor Who stories ($pc%)  ·  $ownAll of $($all.Count) with the spin-offs" + $(if ($script:Mine.Count) { ' and your own' } else { '' })
+    $script:UI.TxtSummary.Text = "You own $ownDw of $($dw.Count) Doctor Who stories ($pc%)  ·  $ownAll of $($all.Count) with K9 and Company" + $(if ($script:Mine.Count) { ' and your own' } else { '' })
 }
 
 function Update-Tabs {

@@ -989,196 +989,6 @@
    "Note": ""
   },
   {
-   "Id": "SER8",
-   "Name": "Doctor Who: The Complete Series 8",
-   "Kind": "Complete series",
-   "Formats": [
-    "DVD",
-    "Blu-ray"
-   ],
-   "Year": null,
-   "Stories": [
-    "S242",
-    "S243",
-    "S244",
-    "S245",
-    "S246",
-    "S247",
-    "S248",
-    "S249",
-    "S250",
-    "S251",
-    "S252a",
-    "S252b"
-   ],
-   "Note": ""
-  },
-  {
-   "Id": "SER9",
-   "Name": "Doctor Who: The Complete Series 9",
-   "Kind": "Complete series",
-   "Formats": [
-    "DVD",
-    "Blu-ray"
-   ],
-   "Year": null,
-   "Stories": [
-    "S253",
-    "S254a",
-    "S254b",
-    "S255a",
-    "S255b",
-    "S256",
-    "S257",
-    "S258a",
-    "S258b",
-    "S259",
-    "S260",
-    "S261",
-    "S262",
-    "S263"
-   ],
-   "Note": ""
-  },
-  {
-   "Id": "SER10",
-   "Name": "Doctor Who: The Complete Series 10",
-   "Kind": "Complete series",
-   "Formats": [
-    "DVD",
-    "Blu-ray"
-   ],
-   "Year": null,
-   "Stories": [
-    "S264",
-    "S265",
-    "S266",
-    "S267",
-    "S268",
-    "S269",
-    "S270",
-    "S271",
-    "S272",
-    "S273",
-    "S274",
-    "S275a",
-    "S275b",
-    "S276"
-   ],
-   "Note": ""
-  },
-  {
-   "Id": "SER11",
-   "Name": "Doctor Who: The Complete Series 11",
-   "Kind": "Complete series",
-   "Formats": [
-    "DVD",
-    "Blu-ray"
-   ],
-   "Year": null,
-   "Stories": [
-    "S277",
-    "S278",
-    "S279",
-    "S280",
-    "S281",
-    "S282",
-    "S283",
-    "S284",
-    "S285",
-    "S286",
-    "S287"
-   ],
-   "Note": ""
-  },
-  {
-   "Id": "SER12",
-   "Name": "Doctor Who: The Complete Series 12",
-   "Kind": "Complete series",
-   "Formats": [
-    "DVD",
-    "Blu-ray"
-   ],
-   "Year": null,
-   "Stories": [
-    "S288a",
-    "S288b",
-    "S289",
-    "S290",
-    "S291",
-    "S292",
-    "S293",
-    "S294",
-    "S295a",
-    "S295b",
-    "S296"
-   ],
-   "Note": ""
-  },
-  {
-   "Id": "SER13",
-   "Name": "Doctor Who: The Complete Series 13",
-   "Kind": "Complete series",
-   "Formats": [
-    "DVD",
-    "Blu-ray"
-   ],
-   "Year": null,
-   "Stories": [
-    "S297a",
-    "S297b",
-    "S297c",
-    "S297d",
-    "S297e",
-    "S297f"
-   ],
-   "Note": ""
-  },
-  {
-   "Id": "SER14",
-   "Name": "Doctor Who: The Complete Series 14",
-   "Kind": "Complete series",
-   "Formats": [
-    "DVD",
-    "Blu-ray"
-   ],
-   "Year": null,
-   "Stories": [
-    "S304",
-    "S305",
-    "S306",
-    "S307",
-    "S308",
-    "S309",
-    "S310",
-    "S311a",
-    "S311b"
-   ],
-   "Note": ""
-  },
-  {
-   "Id": "SER15",
-   "Name": "Doctor Who: The Complete Series 15",
-   "Kind": "Complete series",
-   "Formats": [
-    "DVD",
-    "Blu-ray"
-   ],
-   "Year": null,
-   "Stories": [
-    "S312",
-    "S313",
-    "S314",
-    "S315",
-    "S316",
-    "S317",
-    "S318",
-    "S319a",
-    "S319b"
-   ],
-   "Note": ""
-  },
-  {
    "Id": "SP2008",
    "Name": "Doctor Who: The Complete Specials (2008–2010)",
    "Kind": "Complete series",
@@ -1193,22 +1003,6 @@
     "S201",
     "S202a",
     "S202b"
-   ],
-   "Note": ""
-  },
-  {
-   "Id": "SP2023",
-   "Name": "Doctor Who: The 60th Anniversary Specials (2023)",
-   "Kind": "Complete series",
-   "Formats": [
-    "DVD",
-    "Blu-ray"
-   ],
-   "Year": null,
-   "Stories": [
-    "S301",
-    "S302",
-    "S303"
    ],
    "Note": ""
   },
@@ -1231,10 +1025,9 @@
     "S213",
     "S225",
     "S231",
-    "S241",
-    "S253"
+    "S241"
    ],
-   "Note": ""
+   "Note": "The tenth special, Last Christmas, is a Twelfth Doctor story, so it is not on this list."
   },
   {
    "Id": "TWSeries1",

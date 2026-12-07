@@ -4,18 +4,18 @@
 
 # Doctor Who Story Checklist
 
-Tick off every Doctor Who story you own, on TV and in the spin-offs.
+Tick off the Doctor Who stories you own, from the First Doctor to the Eleventh, and the spin-offs.
 
 ![Version](https://img.shields.io/badge/version-v1.00-blue) ![Platform](https://img.shields.io/badge/platform-Windows-0078D6) ![PowerShell](https://img.shields.io/badge/PowerShell-5.1-5391FE) ![Licence](https://img.shields.io/badge/licence-MIT-green) ![Last commit](https://img.shields.io/github/last-commit/jason4bury/Doctor-Who-Story-Checklist)
 
 ## ✨ Features
 
-Doctor Who Story Checklist is a PowerShell/WPF tool that lists every Doctor Who story ever shown on television, and its spin-offs, so you can tick off the ones you own and see at a glance what's still to get.
+Doctor Who Story Checklist is a PowerShell/WPF tool that lists every Doctor Who story shown on television from the First Doctor to the Eleventh, and the spin-offs, so you can tick off the ones you own and see at a glance what's still to get.
 
-- **Every story built in**: all 159 classic serials (1963 to 1989, with Shada), the 1996 TV film and the 196 modern episodes and specials (2005 to 2025), in broadcast order, grouped by season and series, with the Doctor, when it was first shown, how many parts and who wrote it.
+- **Every story built in**: all 159 classic serials (1963 to 1989, with Shada), the 1996 TV film and the 104 modern episodes and specials from the Ninth, Tenth and Eleventh Doctors (2005 to 2013), in broadcast order, grouped by season and series, with the Doctor, when it was first shown, how many parts and who wrote it.
 - **The spin-offs too**: K9 and Company, Torchwood, The Sarah Jane Adventures and Class.
 - **One click to tick**: the round tick at the start of a row (or Space) says you own it. Say what you own it on (VHS, DVD, Blu-ray, Digital or Audio) and keep notes. Everything is saved straight away.
-- **Box sets**: 77 DVD and Blu-ray sets, from every season of The Collection on Blu-ray and the classic DVD box sets (The Key to Time, The E-Space Trilogy and the rest) to the complete-series sets of the modern series and the spin-offs. Tick a set and every story in it is ticked too; each story shows which sets it's in.
+- **Box sets**: 68 DVD and Blu-ray sets, from every season of The Collection on Blu-ray and the classic DVD box sets (The Key to Time, The E-Space Trilogy and the rest) to the complete-series sets of the modern series and the spin-offs. Tick a set and every story in it is ticked too; each story shows which sets it's in.
 - **Doctor by Doctor**: every Doctor and every spin-off down the side, each with how many you own and a progress bar.
 - **Missing episodes**: the 26 classic stories with episodes missing from the BBC archive have a badge saying how many are missing and whether they've been animated.
 - **Tabs, find and sort**: Everything, Own, Still to get, Missing episodes and My stories; find (with Clear) looks in titles, writers, Doctors, seasons and your notes; broadcast order or A to Z.

@@ -1,12 +1,12 @@
 ﻿<#
 .SYNOPSIS
-    Doctor Who Story Checklist - Tick off every Doctor Who story you own, on TV and in the spin-offs.
+    Doctor Who Story Checklist - Tick off the Doctor Who stories you own, from the First Doctor to the Eleventh, and the spin-offs.
 
 .DESCRIPTION
     PowerShell/WPF tool for ticking off the Doctor Who stories you own.
 
     Every television story comes built in (assets\stories.json, with the DVD and Blu-ray box sets in assets\sets.json): the classic serials from 1963 to 1989,
-    the 1996 TV film, the modern episodes and specials, and the spin-offs (K9 and Company, Torchwood,
+    the 1996 TV film, the modern episodes and specials up to the Eleventh Doctor, and the spin-offs (K9 and Company, Torchwood,
     The Sarah Jane Adventures and Class), in broadcast order, with each Doctor, the season or series,
     when it was first shown, how many parts and who wrote it. The classic stories with episodes missing
     from the BBC archive say how many, and whether an animated version was made.
@@ -539,10 +539,10 @@ function Show-About {
 # ---------------------------------------------------------------------------
 $script:HelpText = @'
 WHAT IT DOES
-Doctor Who Story Checklist lists every Doctor Who story on television, from An Unearthly Child in 1963 to the latest episodes, with the spin-offs (K9 and Company, Torchwood, The Sarah Jane Adventures and Class), in the order they were first shown. Tick the ones you own, say what you own them on and keep notes, and watch the progress bars fill up Doctor by Doctor.
+Doctor Who Story Checklist lists every Doctor Who story on television from the First Doctor to the Eleventh, from An Unearthly Child in 1963 to The Time of the Doctor in 2013, with the spin-offs (K9 and Company, Torchwood, The Sarah Jane Adventures and Class), in the order they were first shown. Tick the ones you own, say what you own them on and keep notes, and watch the progress bars fill up Doctor by Doctor.
 
 THE LIST
-The Doctor Who stories are grouped by season (1963 to 1989) and series (2005 onwards), with the specials and the 1996 TV film in their place; the spin-offs follow, series by series. Each row has the story number, the title, the Doctor (or the spin-off), the year, how many parts and the writer.
+The Doctor Who stories are grouped by season (1963 to 1989) and series (2005 to 2013), with the specials and the 1996 TV film in their place; the spin-offs follow, series by series. Each row has the story number, the title, the Doctor (or the spin-off), the year, how many parts and the writer.
 Click the round tick at the start of a row (or press Space) to say you own that story. Click it again to take the tick off.
 The tabs show Everything, Own, Still to get, Missing (the stories with missing episodes) and My stories. The list on the left shows one Doctor's stories, or one spin-off's, with how many of them you own. Find shows only the stories with all the words you type (title, writer, Doctor, season, notes); Clear empties it. Sort puts them in broadcast order or A to Z.
 
@@ -614,8 +614,7 @@ $script:Doctors = @(
     @{ N = 1; Name = 'First'; Actor = 'William Hartnell' }, @{ N = 2; Name = 'Second'; Actor = 'Patrick Troughton' }, @{ N = 3; Name = 'Third'; Actor = 'Jon Pertwee' },
     @{ N = 4; Name = 'Fourth'; Actor = 'Tom Baker' }, @{ N = 5; Name = 'Fifth'; Actor = 'Peter Davison' }, @{ N = 6; Name = 'Sixth'; Actor = 'Colin Baker' },
     @{ N = 7; Name = 'Seventh'; Actor = 'Sylvester McCoy' }, @{ N = 8; Name = 'Eighth'; Actor = 'Paul McGann' }, @{ N = 9; Name = 'Ninth'; Actor = 'Christopher Eccleston' },
-    @{ N = 10; Name = 'Tenth'; Actor = 'David Tennant' }, @{ N = 11; Name = 'Eleventh'; Actor = 'Matt Smith' }, @{ N = 12; Name = 'Twelfth'; Actor = 'Peter Capaldi' },
-    @{ N = 13; Name = 'Thirteenth'; Actor = 'Jodie Whittaker' }, @{ N = 14; Name = 'Fourteenth'; Actor = 'David Tennant' }, @{ N = 15; Name = 'Fifteenth'; Actor = 'Ncuti Gatwa' })
+    @{ N = 10; Name = 'Tenth'; Actor = 'David Tennant' }, @{ N = 11; Name = 'Eleventh'; Actor = 'Matt Smith' })
 $script:Formats = @('VHS', 'DVD', 'Blu-ray', 'Digital', 'Audio')
 $script:Kinds   = @('TV episode', 'Audio drama', 'Book', 'Comic', 'Documentary', 'Box set', 'Other')
 $script:KindGroups = @{ 'TV episode' = 'TV episodes'; 'Audio drama' = 'Audio dramas'; 'Book' = 'Books'; 'Comic' = 'Comics'; 'Documentary' = 'Documentaries'; 'Box set' = 'Box sets'; 'Other' = 'Other' }
@@ -626,7 +625,7 @@ $script:Mine    = New-Object 'System.Collections.Generic.List[object]'
 function Get-Today { if ($env:DWSC_TODAY) { return [datetime]::ParseExact($env:DWSC_TODAY, 'yyyy-MM-dd', $script:Inv) }; return (Get-Date).Date }
 function Get-Int($Value) { $n = 0; if ([int]::TryParse("$Value", [ref]$n)) { return $n }; return 0 }
 function New-Id { return 'M' + [guid]::NewGuid().ToString('N').Substring(0, 12) }
-function Get-DoctorName([int]$N) { if ($N -ge 1 -and $N -le 15) { return "$($script:Doctors[$N - 1].Name) Doctor" }; return '' }
+function Get-DoctorName([int]$N) { if ($N -ge 1 -and $N -le $script:Doctors.Count) { return "$($script:Doctors[$N - 1].Name) Doctor" }; return '' }
 
 $script:Shows = @('Doctor Who', 'K9 and Company', 'Torchwood', 'The Sarah Jane Adventures', 'Class')
 
@@ -710,7 +709,7 @@ function ConvertTo-Mark($o) {
 
 function ConvertTo-MyStory($o) {
     $kind = if ($script:Kinds -contains "$($o.Kind)") { "$($o.Kind)" } else { 'Other' }
-    $doc = Get-Int $o.DoctorNo
+    $doc = Get-Int $o.DoctorNo; if ($doc -lt 0 -or $doc -gt $script:Doctors.Count) { $doc = 0 }
     $year = Get-Int $o.Year
     return [pscustomobject]@{
         Id = $(if ("$($o.Id)" -match '^M\w+$') { "$($o.Id)" } else { New-Id }); No = "$($o.No)"; Title = "$($o.Title)"; DoctorNo = $doc; Show = ''; Season = ''; Era = 'Mine'
@@ -1466,7 +1465,7 @@ function Set-Own($Story, [bool]$Own) {
     Update-Row $Story
     if ((Get-SelectedStory) -and (Get-SelectedStory).Id -eq $Story.Id) { Show-Detail }
     $left = @($script:Stories.ToArray() | Where-Object { $_.Show -eq 'Doctor Who' -and -not (Test-Own $_) }).Count
-    if ($Own) { Set-Status ("You own $($Story.Title)." + $(if ($Story.Show -eq 'Doctor Who' -and $left -eq 0) { " That's every Doctor Who story!" } else { '' })) 'Good' }
+    if ($Own) { Set-Status ("You own $($Story.Title)." + $(if ($Story.Show -eq 'Doctor Who' -and $left -eq 0) { " That's every Doctor Who story on the list!" } else { '' })) 'Good' }
     else { Set-Status "$($Story.Title): tick taken off." }
 }
 

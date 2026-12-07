@@ -544,10 +544,10 @@ Doctor Who Story Checklist lists every Doctor Who story on television from the F
 THE LIST
 The Doctor Who stories are grouped by season (1963 to 1989) and series (2005 to 2013), with the specials and the 1996 TV film in their place; K9 and Company comes last. Each row has the story number, the title, the Doctor (or the spin-off), the year, how many parts and the writer.
 Click the round tick at the start of a row (or press Space) to say you own that story. Click it again to take the tick off.
-The tabs show Everything, Own, Still to get, Missing (the stories with missing episodes) and My stories. The list on the left shows one Doctor's stories, or K9 and Company, with how many of them you own. Find shows only the stories with all the words you type (title, writer, Doctor, season, notes); Clear empties it. Sort puts them in broadcast order or A to Z.
+The tabs show Everything, Own, Still to get, Missing (the stories with missing episodes) and My stories. The list on the left shows one Doctor's stories, or K9 and Company, with how many of them you own. Find shows only the stories with all the words you type (title, writer, Doctor, season, the summary and your notes); Clear empties it. Sort puts them in broadcast order or A to Z.
 
 A STORY'S DETAILS
-Pick a story to see when it was first shown, how many parts it has and who wrote it. Below that is your checklist for it:
+Pick a story to see what happens in it (a short summary), when it was first shown, how many parts it has and who wrote it. Below that is your checklist for it:
 I own it: the same as the round tick in the list.
 On: VHS, DVD, Blu-ray, Digital or Audio (tick as many as you like; ticking one ticks I own it too).
 In box sets: the DVD and Blu-ray sets the story is in, if any.
@@ -572,7 +572,7 @@ Settings has the missing-episode badges on or off and the look (Light, Dark or t
 
 WHERE YOUR CHECKLIST IS KEPT
 Everything you tick is kept on this PC in %APPDATA%\Doctor Who Story Checklist: checklist.json, settings.json and the Backups folder. About shows the full path. Nothing is sent anywhere.
-The story list and the box sets come with the app and are made from Wikipedia's Doctor Who and K-9 and Company articles and its list of Doctor Who home video releases. Doctor Who is a BBC programme; this app isn't made by or linked with the BBC.
+The story list, the short summaries and the box sets come with the app and are made from Wikipedia's Doctor Who and K-9 and Company articles and its list of Doctor Who home video releases. Doctor Who is a BBC programme; this app isn't made by or linked with the BBC.
 '@
 
 function Show-Help {
@@ -651,7 +651,7 @@ function Read-Stories {
         $st = [pscustomobject]@{
                 Id = [string]$s.Id; No = [string]$s.No; Title = [string]$s.Title; DoctorNo = [int]$s.DoctorNo; Show = $show; Season = [string]$s.Season; Era = [string]$s.Era
                 Special = [bool]$s.Special; Aired = [string]$s.Aired; Year = $year; Parts = $(if ($s.Parts) { [int]$s.Parts } else { 0 }); Writer = [string]$s.Writer
-                Note = [string]$s.Note; Missing = $(if ($s.Missing) { [int]$s.Missing } else { 0 }); MissingWhich = [string]$s.MissingWhich; Animated = $(if ($s.Animated) { [int]$s.Animated } else { 0 })
+                Note = [string]$s.Note; Summary = [string]$s.Summary; Missing = $(if ($s.Missing) { [int]$s.Missing } else { 0 }); MissingWhich = [string]$s.MissingWhich; Animated = $(if ($s.Animated) { [int]$s.Animated } else { 0 })
                 Mine = $false; Kind = 'TV episode'; Range = ''; Order = ''; Group = ''; IsSet = $false }
         $st.Order = Get-SortKey $st
         $script:Stories.Add($st)
@@ -689,7 +689,7 @@ function Read-Sets {
         if (-not $fmts.Count) { $fmts = @('DVD') }
         $script:Sets.Add([pscustomobject]@{
                 Id = "B:$($b.Id)"; No = ''; Title = [string]$b.Name; DoctorNo = 0; Show = ''; Season = ''; Era = 'Set'
-                Special = $false; Aired = ''; Year = $(if ($b.Year) { [int]$b.Year } else { 0 }); Parts = 0; Writer = ''; Note = [string]$b.Note
+                Special = $false; Aired = ''; Year = $(if ($b.Year) { [int]$b.Year } else { 0 }); Parts = 0; Writer = ''; Note = [string]$b.Note; Summary = ''
                 Missing = 0; MissingWhich = ''; Animated = 0; Mine = $false; Kind = $kind; Range = ''
                 Order = ('B{0}{1:D4}' -f [array]::IndexOf($script:SetKinds, $kind), $n); Group = $script:SetGroups[$kind]
                 IsSet = $true; Formats = $fmts; StoryIds = $ids })
@@ -713,7 +713,7 @@ function ConvertTo-MyStory($o) {
     $year = Get-Int $o.Year
     return [pscustomobject]@{
         Id = $(if ("$($o.Id)" -match '^M\w+$') { "$($o.Id)" } else { New-Id }); No = "$($o.No)"; Title = "$($o.Title)"; DoctorNo = $doc; Show = ''; Season = ''; Era = 'Mine'
-        Special = $false; Aired = ''; Year = $year; Parts = 0; Writer = "$($o.Writer)"; Note = ''; Missing = 0; MissingWhich = ''; Animated = 0
+        Special = $false; Aired = ''; Year = $year; Parts = 0; Writer = "$($o.Writer)"; Note = ''; Summary = ''; Missing = 0; MissingWhich = ''; Animated = 0
         Mine = $true; Kind = $kind; Range = "$($o.Range)"; Order = ''; Group = ''; IsSet = $false }
 }
 
@@ -952,9 +952,9 @@ function Export-ChecklistCsv {
             Year = $(if ($s.Aired) { [datetime]::ParseExact($s.Aired, 'yyyy-MM-dd', $script:Inv).ToString('dd/MM/yyyy') } elseif ($s.Year) { "$($s.Year)" } else { '' })
             Parts = $(if ($s.Parts) { "$($s.Parts)" } else { '' }); Writer = $s.Writer
             Missing = $(if ($s.Missing) { "$($s.Missing) of $($s.Parts)" } else { '' })
-            Own = $(if ($m -and $m.Own) { 'Yes' } else { '' }); On = $(if ($m) { $m.On -join ', ' } else { '' }); Notes = $(if ($m) { $m.Notes } else { '' }) }
+            Own = $(if ($m -and $m.Own) { 'Yes' } else { '' }); On = $(if ($m) { $m.On -join ', ' } else { '' }); Notes = $(if ($m) { $m.Notes } else { '' }); Summary = $s.Summary }
     }
-    Write-Csv $file @('Programme', 'No.', 'Title', 'Doctor', 'Season or series', 'First shown', 'Parts', 'Written by', 'Episodes missing', 'Own', 'On', 'Notes') @($rows)
+    Write-Csv $file @('Programme', 'No.', 'Title', 'Doctor', 'Season or series', 'First shown', 'Parts', 'Written by', 'Episodes missing', 'Own', 'On', 'Notes', 'What happens') @($rows)
     Set-Status "Saved $(@($rows).Count) stories to $file." 'Good'
 }
 
@@ -1112,7 +1112,7 @@ STYLES
           </StackPanel>
           <Button x:Name="BtnClearFind" DockPanel.Dock="Right" Content="Clear" Style="{StaticResource Small}" Margin="8,0,0,0" VerticalAlignment="Center" IsEnabled="False" ToolTip="Empty the find box"/>
           <Grid>
-            <TextBox x:Name="TxtFind" Height="32" ToolTip="Show only stories with these words (title, writer, Doctor, season and your notes)"/>
+            <TextBox x:Name="TxtFind" Height="32" ToolTip="Show only stories with these words (title, writer, Doctor, season, summary and your notes)"/>
             <StackPanel x:Name="TxtFindHint" Orientation="Horizontal" Margin="11,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False">
               <TextBlock Text="&#xE721;" FontFamily="Segoe MDL2 Assets" FontSize="12" Foreground="{Soft}" VerticalAlignment="Center" Margin="0,1,8,0"/>
               <TextBlock Text="Find" Foreground="{Soft}" VerticalAlignment="Center"/>
@@ -1160,6 +1160,7 @@ STYLES
               <TextBlock x:Name="DtHead" Foreground="{Accent}" FontSize="12" FontWeight="SemiBold"/>
               <TextBlock x:Name="DtTitle" FontSize="21" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,2,0,0"/>
               <TextBlock x:Name="DtDoctor" Foreground="{Soft}" TextWrapping="Wrap" Margin="0,2,0,0"/>
+              <TextBlock x:Name="DtSummary" TextWrapping="Wrap" LineHeight="21" Margin="0,10,0,0"/>
               <TextBlock x:Name="DtFacts" TextWrapping="Wrap" LineHeight="21" Margin="0,10,0,0"/>
               <Border x:Name="DtMissBox" CornerRadius="8" BorderBrush="{Warn}" BorderThickness="1.5" Padding="12,9" Margin="0,12,0,0">
                 <TextBlock x:Name="DtMiss" TextWrapping="Wrap" LineHeight="20"/>
@@ -1263,7 +1264,7 @@ function Get-FindText($Story) {
     $m = Find-Mark $Story.Id
     if ($Story.IsSet) { return (@($Story.Title, $Story.Kind, ($Story.Formats -join ' '), "$($Story.Year)", $(if ($m) { $m.Notes } else { '' })) + @(Get-SetStories $Story | ForEach-Object { $_.Title }) -join ' ') }
     return (@($Story.No, $Story.Title, $Story.Writer, (Get-DoctorName $Story.DoctorNo), $(if ($Story.DoctorNo) { $script:Doctors[$Story.DoctorNo - 1].Actor } else { '' }),
-            $Story.Show, $Story.Season, $Story.Kind, $Story.Range, "$($Story.Year)", $(if ($m) { $m.Notes } else { '' })) -join ' ')
+            $Story.Show, $Story.Season, $Story.Kind, $Story.Range, "$($Story.Year)", $Story.Summary, $(if ($m) { $m.Notes } else { '' })) -join ' ')
 }
 
 function Get-ShownStories {
@@ -1423,6 +1424,9 @@ function Show-Detail {
         if ($s.Writer) { $facts += "Written by $($s.Writer)" }
         $sets = @($script:InSets[$s.Id])
         if (-not $s.IsSet -and $sets.Count -and $sets[0]) { $facts += 'In box sets: ' + (@($sets | ForEach-Object { $_.Title + $(if (Test-Own $_) { ' (you own it)' } else { '' }) }) -join '; ') }
+        $ui.DtSummary.Text = $s.Summary
+        $ui.DtSummary.Visibility = if ($s.Summary) { 'Visible' } else { 'Collapsed' }
+        $ui.DtFacts.Foreground = Get-Brush $(if ($s.Summary) { 'Soft' } else { 'Ink' })
         $ui.DtFacts.Text = $facts -join "`n"
         $miss = ''
         if ($s.Missing) {
@@ -1598,7 +1602,7 @@ try {
     $ui = @{}
     foreach ($n in 'ImgLogo', 'TxtSummary', 'BtnExport', 'BtnBackup', 'BtnAdd', 'BtnSettings', 'BtnHelp', 'BtnAbout', 'TxtStatus', 'LstDoctors', 'LstTabs', 'CmbSort',
                    'BtnClearFind', 'TxtFind', 'TxtFindHint', 'EmptyPanel', 'TxtEmpty', 'EmptyButtons', 'BtnEmptyAdd', 'LstStories', 'TxtPick', 'DetailPanel',
-                   'DtHead', 'DtTitle', 'DtDoctor', 'DtFacts', 'DtMissBox', 'DtMiss', 'MineButtons', 'BtnEdit', 'BtnRemove',
+                   'DtHead', 'DtTitle', 'DtDoctor', 'DtSummary', 'DtFacts', 'DtMissBox', 'DtMiss', 'MineButtons', 'BtnEdit', 'BtnRemove',
                    'DtOwnIt', 'DtOwn', 'DtNotes') { $ui[$n] = $window.FindName($n) }
     $script:UI = $ui
     $ui.ImgLogo.Source = Get-AssetImage 'Doctor-Who-Story-Checklist.png'

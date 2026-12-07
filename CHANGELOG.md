@@ -10,7 +10,7 @@ All notable changes to this project are documented here. The format follows
 First release.
 
 ### Added
-- Every Doctor Who story on television from the First Doctor to the Eleventh built in: the 159 classic serials (1963 to 1989, with Shada), the 1996 TV film and the 104 modern episodes and specials (2005 to 2013, up to The Time of the Doctor), in broadcast order with the Doctor, season or series, first showing, parts and writer.
+- Every Doctor Who story on television from the First Doctor to the Eleventh built in: the 159 classic serials (1963 to 1989, with Shada), the 1996 TV film and the 104 modern episodes and specials (2005 to 2013, up to The Time of the Doctor), in broadcast order with a short summary of each story, the Doctor, season or series, first showing, parts and writer.
 - The 1981 spin-off K9 and Company.
 - A round tick on every row for the stories you own, plus what you own them on (VHS, DVD, Blu-ray, Digital or Audio) and notes, saved straight away.
 - A list on the left of every Doctor (and K9 and Company), each with how many you own and a progress bar.

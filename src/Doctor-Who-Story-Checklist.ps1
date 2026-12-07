@@ -6,7 +6,7 @@
     PowerShell/WPF tool for ticking off the Doctor Who stories you own.
 
     Every television story comes built in (assets\stories.json, with the DVD and Blu-ray box sets in assets\sets.json): the classic serials from 1963 to 1989,
-    the 1996 TV film, the modern episodes and specials up to the Eleventh Doctor, and the spin-offs (K9 and Company, Torchwood and
+    the 1996 TV film, the modern episodes and specials up to the Eleventh Doctor, and the spin-offs (K9 and Company and
     The Sarah Jane Adventures), in broadcast order, with each Doctor, the season or series,
     when it was first shown, how many parts and who wrote it. The classic stories with episodes missing
     from the BBC archive say how many, and whether an animated version was made.
@@ -539,7 +539,7 @@ function Show-About {
 # ---------------------------------------------------------------------------
 $script:HelpText = @'
 WHAT IT DOES
-Doctor Who Story Checklist lists every Doctor Who story on television from the First Doctor to the Eleventh, from An Unearthly Child in 1963 to The Time of the Doctor in 2013, with the spin-offs (K9 and Company, Torchwood and The Sarah Jane Adventures), in the order they were first shown. Tick the ones you own, say what you own them on and keep notes, and watch the progress bars fill up Doctor by Doctor.
+Doctor Who Story Checklist lists every Doctor Who story on television from the First Doctor to the Eleventh, from An Unearthly Child in 1963 to The Time of the Doctor in 2013, with the spin-offs (K9 and Company and The Sarah Jane Adventures), in the order they were first shown. Tick the ones you own, say what you own them on and keep notes, and watch the progress bars fill up Doctor by Doctor.
 
 THE LIST
 The Doctor Who stories are grouped by season (1963 to 1989) and series (2005 to 2013), with the specials and the 1996 TV film in their place; the spin-offs follow, series by series. Each row has the story number, the title, the Doctor (or the spin-off), the year, how many parts and the writer.
@@ -572,7 +572,7 @@ Settings has the missing-episode badges on or off and the look (Light, Dark or t
 
 WHERE YOUR CHECKLIST IS KEPT
 Everything you tick is kept on this PC in %APPDATA%\Doctor Who Story Checklist: checklist.json, settings.json and the Backups folder. About shows the full path. Nothing is sent anywhere.
-The story list and the box sets come with the app and are made from Wikipedia's Doctor Who, Torchwood, The Sarah Jane Adventures and K-9 and Company articles and its list of Doctor Who home video releases. Doctor Who is a BBC programme; this app isn't made by or linked with the BBC.
+The story list and the box sets come with the app and are made from Wikipedia's Doctor Who, The Sarah Jane Adventures and K-9 and Company articles and its list of Doctor Who home video releases. Doctor Who is a BBC programme; this app isn't made by or linked with the BBC.
 '@
 
 function Show-Help {
@@ -627,10 +627,10 @@ function Get-Int($Value) { $n = 0; if ([int]::TryParse("$Value", [ref]$n)) { ret
 function New-Id { return 'M' + [guid]::NewGuid().ToString('N').Substring(0, 12) }
 function Get-DoctorName([int]$N) { if ($N -ge 1 -and $N -le $script:Doctors.Count) { return "$($script:Doctors[$N - 1].Name) Doctor" }; return '' }
 
-$script:Shows = @('Doctor Who', 'K9 and Company', 'Torchwood', 'The Sarah Jane Adventures')
+$script:Shows = @('Doctor Who', 'K9 and Company', 'The Sarah Jane Adventures')
 
 function Get-SortKey($Story) {
-    <# Broadcast order, Doctor Who first and then each spin-off: S104 < S108x (Shada) < S109; S160a < S160b; T1 < T2. #>
+    <# Broadcast order, Doctor Who first and then each spin-off: S104 < S108x (Shada) < S109; S160a < S160b; J1 < J2. #>
     $show = [Math]::Max(0, [array]::IndexOf($script:Shows, $Story.Show))
     if ($Story.Id -match '^[A-Z](\d+)(x?)([a-f]?)$') { return ('{0}{1:D4}{2}{3}' -f $show, [int]$Matches[1], $(if ($Matches[2]) { '5' } else { '0' }), $(if ($Matches[3]) { $Matches[3] } else { '-' })) }
     return "$($show)9999"
@@ -1249,7 +1249,7 @@ function Test-InTab($Story, [string]$Tab) {
 }
 
 function Test-InPanel($Story, [string]$Key) {
-    <# The list on the left: every story, one Doctor (D4), one spin-off (S:Torchwood) or my stories. #>
+    <# The list on the left: every story, one Doctor (D4), one spin-off (S:K9 and Company) or my stories. #>
     if ($Key -eq 'All') { return $true }
     if ($Key -eq 'Sets') { return $Story.IsSet }
     if ($Story.IsSet) { return $false }

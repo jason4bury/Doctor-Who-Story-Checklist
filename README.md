@@ -6,7 +6,7 @@
 
 Tick off the Doctor Who stories you own, from the First Doctor to the Eleventh, and K9 and Company.
 
-![Version](https://img.shields.io/badge/version-v1.00-blue) ![Platform](https://img.shields.io/badge/platform-Windows-0078D6) ![PowerShell](https://img.shields.io/badge/PowerShell-5.1-5391FE) ![Licence](https://img.shields.io/badge/licence-MIT-green) ![Last commit](https://img.shields.io/github/last-commit/jason4bury/Doctor-Who-Story-Checklist)
+![Version](https://img.shields.io/badge/version-v1.01-blue) ![Platform](https://img.shields.io/badge/platform-Windows-0078D6) ![PowerShell](https://img.shields.io/badge/PowerShell-5.1-5391FE) ![Licence](https://img.shields.io/badge/licence-MIT-green) ![Last commit](https://img.shields.io/github/last-commit/jason4bury/Doctor-Who-Story-Checklist)
 
 ## ✨ Features
 
@@ -36,7 +36,7 @@ Doctor Who Story Checklist is a PowerShell/WPF tool that lists every Doctor Who 
 
 ## 📦 Installation
 
-1. Download `Doctor-Who-Story-Checklist-v1.00.zip` from the [latest release](../../releases/latest) and unzip it wherever you like to keep it.
+1. Download `Doctor-Who-Story-Checklist-v1.01.zip` from the [latest release](../../releases/latest) and unzip it wherever you like to keep it.
 2. Double-click **Doctor Who Story Checklist.cmd** in the unzipped folder. It makes a **Doctor Who Story Checklist** shortcut there and in the Start menu, and starts the tool. From then on, use the shortcut, the Start menu or a pinned taskbar button.
 
 Nothing is installed and no Windows settings are changed. The shortcut runs the script with PowerShell's execution policy bypassed for that run only.

@@ -36,7 +36,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Doctor Who Story Checklist v<version>".
 $script:AppName     = 'Doctor Who Story Checklist'
-$script:AppVersion  = '1.00'
+$script:AppVersion  = '1.01'
 $script:Description = 'PowerShell/WPF tool for ticking off the Doctor Who stories you own'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Doctor-Who-Story-Checklist'
@@ -563,12 +563,13 @@ In the 1960s and 70s the BBC wiped many old tapes, and 95 episodes from 26 class
 
 MY STORIES
 Add story puts in anything that isn't on the list: a documentary, an audio drama, a book, or a new episode that's come out since this version of the app. Give it a title and, if you like, what kind it is, which Doctor, the range or series, a number and a year. My stories are listed after the TV stories, grouped by kind, and you tick them off the same way. Change... and Remove are in their details.
+When the My stories tab is empty, Add a story there does the same as Add story.
 
 EXPORT AND BACKUPS
 Export... saves the whole list, with your ticks and notes, as a spreadsheet (CSV, opens in Excel), or just the stories you own. Backup... saves your checklist as one zip file, and Restore a backup puts one back (what you had is saved first in the Backups folder, just in case).
 
 SETTINGS
-Settings has the missing-episode badges on or off and the look (Light, Dark or the same as Windows; the look is used from the next start). Settings stays open after Save, so you can change something else; Close shuts it.
+Settings has Show the missing-episode badges (untick it to hide the badges) and the look (Light, Dark or the same as Windows; the look is used from the next start). Settings stays open after Save, so you can change something else; Close shuts it.
 
 WHERE YOUR CHECKLIST IS KEPT
 Everything you tick is kept on this PC in %APPDATA%\Doctor Who Story Checklist: checklist.json, settings.json and the Backups folder. About shows the full path. Nothing is sent anywhere.

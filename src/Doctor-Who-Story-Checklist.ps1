@@ -36,7 +36,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Doctor Who Story Checklist v<version>".
 $script:AppName     = 'Doctor Who Story Checklist'
-$script:AppVersion  = '1.02'
+$script:AppVersion  = '1.03'
 $script:Description = 'PowerShell/WPF tool for ticking off the Doctor Who stories you own'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Doctor-Who-Story-Checklist'
@@ -538,40 +538,47 @@ function Show-About {
 #  Help
 # ---------------------------------------------------------------------------
 $script:HelpText = @'
-WHAT IT DOES
+=== Getting started
+## What it does
 Doctor Who Story Checklist lists every Doctor Who story on television from the First Doctor to the Eleventh, from An Unearthly Child in 1963 to The Time of the Doctor in 2013, with the 1981 spin-off K9 and Company, in the order they were first shown. Tick the ones you own, say what you own them on and keep notes, and watch the progress bars fill up Doctor by Doctor.
-
-THE LIST
+## The list
 The Doctor Who stories are grouped by season (1963 to 1989) and series (2005 to 2013), with the specials and the 1996 TV film in their place; K9 and Company comes last. Each row has the story number, the title, the Doctor (or the spin-off), the year, how many parts and the writer.
-Click the round tick at the start of a row (or press Space) to say you own that story. Click it again to take the tick off.
-The tabs show Everything, Own, Still to get, Missing (the stories with missing episodes) and My stories. The list on the left shows one Doctor's stories, or K9 and Company, with how many of them you own. Find shows only the stories with all the words you type (title, writer, Doctor, season, the summary and your notes); Clear empties it. Sort puts them in broadcast order or A to Z.
+- Click the round tick at the start of a row (or press Space) to say you own that story. Click it again to take the tick off.
+- The tabs show Everything, Own, Still to get, Missing (the stories with missing episodes) and My stories.
+- The list on the left shows one Doctor's stories, or K9 and Company, with how many of them you own.
+- Find shows only the stories with all the words you type (title, writer, Doctor, season, the summary and your notes); Clear empties it.
+- Sort puts them in broadcast order or A to Z.
 
-A STORY'S DETAILS
+=== Your stories
+## A story's details
 Pick a story to see what happens in it (a short summary; click it to read a longer one), when it was first shown, how many parts it has and who wrote it. Below that is your checklist for it:
-I own it: the same as the round tick in the list.
-On: VHS, DVD, Blu-ray, Digital or Audio (tick as many as you like; ticking one ticks I own it too).
-In box sets: the DVD and Blu-ray sets the story is in, if any.
-Notes: anything you like. It's saved as you type.
+- I own it: the same as the round tick in the list.
+- On: VHS, DVD, Blu-ray, Digital or Audio (tick as many as you like; ticking one ticks I own it too).
+- In box sets: the DVD and Blu-ray sets the story is in, if any.
+- Notes: anything you like. It's saved as you type.
 Everything is saved straight away; there's no Save button.
-
-BOX SETS
+## Box sets
 Box sets, near the bottom of the list on the left, lists the DVD and Blu-ray sets: every season of The Collection on Blu-ray, the classic DVD box sets (such as The Key to Time and The E-Space Trilogy), and compilations such as Regeneration.
-Tick a set (or press Space) when you own it, and every story in it is ticked as owned too. Its details list the stories in it, which of them you own, and what the set is on (for a set that came out on DVD and Blu-ray, tick the one you have; the stories get that tick too). Taking a set's tick off leaves its stories ticked, in case you have them some other way; take those ticks off one by one if you need to.
-
-MISSING EPISODES
+- Tick a set (or press Space) when you own it, and every story in it is ticked as owned too.
+- Its details list the stories in it, which of them you own, and what the set is on (for a set that came out on DVD and Blu-ray, tick the one you have; the stories get that tick too).
+- Taking a set's tick off leaves its stories ticked, in case you have them some other way; take those ticks off one by one if you need to.
+## Missing episodes
 In the 1960s and 70s the BBC wiped many old tapes, and 95 episodes from 26 classic stories are still missing. Those stories have a badge saying how many episodes are missing, and the details say which ones and whether the missing episodes have been made as animation. The Missing tab lists them all. You can turn the badges off in Settings.
+## My stories
+Add story puts in anything that isn't on the list: a documentary, an audio drama, a book, or a new episode that's come out since this version of the app. Give it a title and, if you like, what kind it is, which Doctor, the range or series, a number and a year.
+- My stories are listed after the TV stories, grouped by kind, and you tick them off the same way.
+- Change... and Remove are in their details.
+- When the My stories tab is empty, Add a story there does the same as Add story.
 
-MY STORIES
-Add story puts in anything that isn't on the list: a documentary, an audio drama, a book, or a new episode that's come out since this version of the app. Give it a title and, if you like, what kind it is, which Doctor, the range or series, a number and a year. My stories are listed after the TV stories, grouped by kind, and you tick them off the same way. Change... and Remove are in their details.
-When the My stories tab is empty, Add a story there does the same as Add story.
-
-EXPORT AND BACKUPS
-Export... saves the whole list, with your ticks and notes, as a spreadsheet (CSV, opens in Excel), or just the stories you own. Backup... saves your checklist as one zip file, and Restore a backup puts one back (what you had is saved first in the Backups folder, just in case).
-
-SETTINGS
-Settings has Show the missing-episode badges (untick it to hide the badges) and the look (Light, Dark or the same as Windows; the look is used from the next start). Settings stays open after Save, so you can change something else; Close shuts it.
-
-WHERE YOUR CHECKLIST IS KEPT
+=== More
+## Export and backups
+- Export... saves the whole list, with your ticks and notes, as a spreadsheet (CSV, opens in Excel), or just the stories you own.
+- Backup... saves your checklist as one zip file, and Restore a backup puts one back (what you had is saved first in the Backups folder, just in case).
+## Settings
+- Show the missing-episode badges (untick it to hide the badges).
+- The look (Light, Dark or the same as Windows; the look is used from the next start).
+- Settings stays open after Save, so you can change something else; Close shuts it.
+## Where your checklist is kept
 Everything you tick is kept on this PC in %APPDATA%\Doctor Who Story Checklist: checklist.json, settings.json and the Backups folder. About shows the full path. Nothing is sent anywhere.
 The story list, the short summaries and the box sets come with the app and are made from Wikipedia's Doctor Who and K-9 and Company articles and its list of Doctor Who home video releases. Doctor Who is a BBC programme; this app isn't made by or linked with the BBC.
 '@
@@ -610,28 +617,79 @@ STYLES
 }
 
 function Show-Help {
+    <# Help, one page per topic (buttons along the top). -Topic opens a page, such as More. #>
+    param([string]$Topic = 'Getting started', $Owner = $script:Window)
     $x = @'
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Width="720" Height="660" ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
-        FontFamily="Segoe UI" FontSize="13.5" Background="{Card}" Foreground="{Ink}">
+        Width="1100" Height="880" ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
+        FontFamily="Segoe UI" FontSize="14.5" Background="{Card}" Foreground="{Ink}">
   <Window.Resources>
 STYLES
   </Window.Resources>
-  <DockPanel Margin="22,18,22,16">
+  <DockPanel Margin="24,18,24,16">
+    <WrapPanel x:Name="HelpTabs" DockPanel.Dock="Top" Margin="0,0,0,14"/>
     <Button x:Name="HelpClose" DockPanel.Dock="Bottom" Content="Close" HorizontalAlignment="Right" MinWidth="80" Margin="0,14,0,0" IsCancel="True" IsDefault="True"/>
-    <ScrollViewer VerticalScrollBarVisibility="Auto"><TextBlock x:Name="HelpText" TextWrapping="Wrap" LineHeight="21" Margin="0,0,10,0"/></ScrollViewer>
+    <Border BorderBrush="{Line}" BorderThickness="0,1,0,0" Padding="0,10,0,0">
+      <ScrollViewer x:Name="HelpScroll" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="HelpHost" Margin="0,0,14,0" MaxWidth="880" HorizontalAlignment="Left"/></ScrollViewer>
+    </Border>
   </DockPanel>
 </Window>
 '@
-    $w = New-XamlWindow $x $script:Window
+    $w = New-XamlWindow $x $Owner
     $w.Title = "$script:AppName Help"
-    $tb = $w.FindName('HelpText')
+    $pages = [ordered]@{}
+    $name = ''
     foreach ($line in ($script:HelpText -split "`r?`n")) {
-        if ($tb.Inlines.Count) { $tb.Inlines.Add((New-Object Windows.Documents.LineBreak)) }
-        $run = New-Object Windows.Documents.Run $line
-        if ($line -cmatch '^[A-Z][A-Z ,?'']+$') { $run.FontWeight = 'SemiBold'; $run.Foreground = Get-Brush 'Accent' }
-        $tb.Inlines.Add($run)
+        if ($line -match '^=== (.+)$') { $name = $Matches[1]; $pages[$name] = New-Object System.Collections.Generic.List[string]; continue }
+        if ($name) { $pages[$name].Add($line) }
     }
+    $state = @{ Window = $w; Pages = $pages; Host = $w.FindName('HelpHost'); Scroll = $w.FindName('HelpScroll'); Tabs = $w.FindName('HelpTabs'); Buttons = @{} }
+    $state.Show = {
+        param($st, [string]$Page)
+        $hostPanel = $st.Host
+        $hostPanel.Children.Clear()
+        foreach ($k in $st.Buttons.Keys) {
+            $b = $st.Buttons[$k]
+            if ($k -eq $Page) { $b.Style = $st.Window.FindResource('Accent') } else { $b.ClearValue([Windows.FrameworkElement]::StyleProperty) }
+        }
+        $title = New-Object Windows.Controls.TextBlock
+        $title.Text = $Page; $title.FontSize = 22; $title.FontWeight = 'SemiBold'; $title.Margin = '0,0,0,4'
+        [void]$hostPanel.Children.Add($title)
+        foreach ($line in $st.Pages[$Page]) {
+            if (-not $line.Trim()) { continue }
+            $tb = New-Object Windows.Controls.TextBlock
+            $tb.TextWrapping = 'Wrap'; $tb.LineHeight = 22
+            if ($line -match '^## (.+)$') {
+                $tb.Text = $Matches[1]; $tb.FontWeight = 'SemiBold'; $tb.FontSize = 16; $tb.Foreground = Get-Brush 'Accent'; $tb.Margin = '0,16,0,6'
+                [void]$hostPanel.Children.Add($tb); continue
+            }
+            $mark = ''
+            if ($line -match '^(\d+)\. (.+)$') { $mark = "$($Matches[1])."; $line = $Matches[2] }
+            elseif ($line -match '^- (.+)$') { $mark = [string][char]0x2022; $line = $Matches[1] }
+            if ($mark) {
+                $row = New-Object Windows.Controls.DockPanel
+                $row.Margin = '6,2,0,4'
+                $m = New-Object Windows.Controls.TextBlock
+                $m.Text = $mark; $m.Width = 26; $m.Foreground = Get-Brush 'Accent'; $m.FontWeight = 'SemiBold'; $m.LineHeight = 22
+                [Windows.Controls.DockPanel]::SetDock($m, 'Left')
+                $tb.Text = $line
+                [void]$row.Children.Add($m); [void]$row.Children.Add($tb)
+                [void]$hostPanel.Children.Add($row); continue
+            }
+            $tb.Text = $line; $tb.Margin = '0,0,0,6'
+            [void]$hostPanel.Children.Add($tb)
+        }
+        $st.Scroll.ScrollToTop()
+    }
+    foreach ($p in $pages.Keys) {
+        $b = New-Object Windows.Controls.Button
+        $b.Content = $p; $b.Margin = '0,0,8,8'; $b.MinWidth = 90; $b.Tag = @{ St = $state; Page = $p }
+        $b.Add_Click({ & $this.Tag.St.Show $this.Tag.St $this.Tag.Page })
+        $state.Buttons[$p] = $b
+        [void]$state.Tabs.Children.Add($b)
+    }
+    if (-not $pages.Contains($Topic)) { $Topic = @($pages.Keys)[0] }
+    & $state.Show $state $Topic
     $w.FindName('HelpClose').Add_Click({ [Windows.Window]::GetWindow($this).Close() })
     [void]$w.ShowDialog()
 }
